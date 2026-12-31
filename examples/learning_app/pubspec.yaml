@@ -17,6 +17,8 @@ dev_dependencies:
     sdk: flutter
   integration_test:
     sdk: flutter
+  path_provider: ^2.1.7
+  sqlite3: ^3.9.5
   lints: ^6.0.0
 flutter:
   uses-material-design: true
