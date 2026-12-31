@@ -9,3 +9,4 @@
 | R5 | License undecided blocks reuse | Certain | Medium | Pending owner decision. See docs/LICENSING.md. |
 | R6 | Asset provenance gaps | Medium | High | Validator requires license and creator fields. Only original demo assets. |
 | R7 | Hardware 3D performance cannot be measured in this environment | High | Medium | Report only what was measured. No Android device performance claims without a device. |
+| R8 | Newer Flutter stable deprecates `package:flutter/material.dart` in favor of `package:material_ui` (seen on CI's latest stable) | Certain | Low | CI pinned to Flutter 3.47.2. Plan a migration to `material_ui` before moving the pin. |
