@@ -113,3 +113,30 @@ class CharacterView {
   /// view but stay in storage.
   final Map<String, ItemDefinition> equipped;
 }
+
+/// A placed object with its item definition.
+class PlacedObject {
+  /// Creates a placed object.
+  const PlacedObject(this.placement, this.item);
+
+  /// Position data.
+  final Placement placement;
+
+  /// What it is.
+  final ItemDefinition item;
+}
+
+/// A room with its saved objects.
+class RoomView {
+  /// Creates a view.
+  const RoomView(this.definition, this.layout, this.objects);
+
+  /// Static definition.
+  final RoomDefinition definition;
+
+  /// Stored layout.
+  final RoomLayout layout;
+
+  /// Objects whose items exist in the catalog, in the order added.
+  final List<PlacedObject> objects;
+}

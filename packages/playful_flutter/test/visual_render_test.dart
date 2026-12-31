@@ -155,8 +155,9 @@ void main() {
       for (final entry in regions.entries) {
         final spec = EquipSpec.of(kit.catalog.item(entry.key)!)!;
         if (!def.slots.contains(spec.slot)) continue;
-        if (spec.characterIds.isNotEmpty && !spec.characterIds.contains(c))
+        if (spec.characterIds.isNotEmpty && !spec.characterIds.contains(c)) {
           continue;
+        }
         final img = await render(tester, c, [
           entry.key,
         ], label: '${c}_${entry.key}');

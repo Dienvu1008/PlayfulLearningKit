@@ -129,7 +129,7 @@ void main() {
       Directory('../../content/demo_pack'),
     );
     expect(r.errors, isEmpty, reason: r.errors.join('\n'));
-    expect(r.catalog!.items.length, 15);
+    expect(r.catalog!.items.length, 22);
   });
 
   test('a clean pack has no findings', () async {

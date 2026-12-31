@@ -17,7 +17,7 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Content packs: manifest, loader (bundle and folder), validator CLI, sync, HTML preview | Unit tested (22 tool tests, 6 loader tests). Validator runs in CI | 	ools/content_tool/test, playful_flutter/test/content_pack_test.dart |
 | Thumbnail generation, asset caching beyond Flutter defaults | Not done | thumbnails are the vector assets themselves |
 | Characters, wardrobe, compatibility rules, animations (presets, fallback), persistence | Unit tested (20 engine tests), SDK tested with SQLite restart, widget tested (9), rendering checked with real SVGs | `character_engine_test.dart`, `vertical_slice_test.dart`, `characters_ui_test.dart`, `visual_render_test.dart` |
-| Rooms and layouts | Not started | Phase 05 |
+| Rooms: catalog, placement rules with snapping, normalized layouts, persistence, drag/tap/nudge UI, interactions | Unit tested (24 engine tests), SDK tested with SQLite restart, widget tested (6), Windows integration tested (restore after restart) | `room_engine_test.dart`, `room_ui_test.dart`, `integration_test/persistence_test.dart` |
 | 3D rendering | Not started | Phase 06 |
 | Second consumer app (Math Demo) | Not started | Phase 07 |
 

@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_demo/main.dart';
 import 'package:playful_kit/playful_kit.dart';
@@ -34,6 +34,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Happy Star'), findsOneWidget);
     expect(find.text('Sleepy Moon'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.bed).first);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('^Blue Bed')), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Blue Bed')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Put away'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
     await tester.runAsync(

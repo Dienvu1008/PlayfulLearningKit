@@ -70,6 +70,11 @@ class PlayfulLearningKit {
         repository: configuration.repository,
         catalog: configuration.catalog,
         clock: configuration.clock,
+      ),
+      _roomEngine = RoomEngine(
+        repository: configuration.repository,
+        catalog: configuration.catalog,
+        clock: configuration.clock,
       ) {
     profiles = ProfileApi._(this);
     events = EventApi._(this);
@@ -78,6 +83,7 @@ class PlayfulLearningKit {
     inventory = InventoryApi._(this);
     collections = CollectionApi._(this);
     characters = CharacterApi._(this);
+    rooms = RoomApi._(this);
   }
 
   /// Version of this public API. Changes only with breaking changes.
@@ -124,6 +130,7 @@ class PlayfulLearningKit {
   final PlayfulConfiguration configuration;
   final EventProcessor _processor;
   final CharacterEngine _characterEngine;
+  final RoomEngine _roomEngine;
   final _results = StreamController<EventResult>.broadcast();
   final _changes = StreamController<void>.broadcast();
 
@@ -147,6 +154,9 @@ class PlayfulLearningKit {
 
   /// Characters and customization.
   late final CharacterApi characters;
+
+  /// Rooms and decoration.
+  late final RoomApi rooms;
 
   /// Content definitions in use.
   ContentCatalog get catalog => configuration.catalog;
@@ -432,4 +442,95 @@ class CharacterApi {
   /// The animation to play for [name]; always playable.
   CharacterAnimation animation(String characterId, String name) =>
       _e.animation(characterId, name);
+}
+
+/// Rooms: entering, decorating and saving layouts.
+class RoomApi {
+  RoomApi._(this._kit);
+  final PlayfulLearningKit _kit;
+
+  RoomEngine get _e => _kit._roomEngine;
+
+  /// Rooms the profile can enter.
+  Future<List<RoomDefinition>> list(String profileId) =>
+      _e.availableRooms(profileId);
+
+  /// A room with its saved layout, or null if unknown or locked.
+  Future<RoomView?> view(String profileId, String roomId) async {
+    final def = _kit.catalog.room(roomId);
+    if (def == null) return null;
+    if (!(await _e.availableRooms(profileId)).any((r) => r.id == roomId)) {
+      return null;
+    }
+    final layout = await _e.layout(profileId, roomId);
+    return RoomView(def, layout, [
+      for (final p in layout.placements)
+        if (_kit.catalog.item(p.itemId) != null)
+          PlacedObject(p, _kit.catalog.item(p.itemId)!),
+    ]);
+  }
+
+  /// Owned items that can still be placed, with copies left.
+  Future<Map<ItemDefinition, int>> tray(String profileId, String roomId) =>
+      _e.tray(profileId, roomId);
+
+  /// Size of [itemId] in room coordinates (fractions of the room).
+  ({double w, double h})? footprint(String roomId, String itemId) {
+    final r = _kit.catalog.room(roomId);
+    final i = _kit.catalog.item(itemId);
+    return r == null || i == null || PlaceSpec.of(i) == null
+        ? null
+        : _e.footprint(r, i);
+  }
+
+  Future<PlaceOutcome> _notify(Future<PlaceOutcome> f) async {
+    final r = await f;
+    if (r.isOk) _kit._changes.add(null);
+    return r;
+  }
+
+  /// Places an owned item near ([x], [y]) in room coordinates (0..1).
+  Future<PlaceOutcome> place(
+    String profileId,
+    String roomId,
+    String itemId,
+    double x,
+    double y,
+  ) => _notify(_e.place(profileId, roomId, itemId, x, y));
+
+  /// Moves a placed object.
+  Future<PlaceOutcome> move(
+    String profileId,
+    String roomId,
+    String placementId,
+    double x,
+    double y,
+  ) => _notify(_e.move(profileId, roomId, placementId, x, y));
+
+  /// Replaces a placed object with another owned item.
+  Future<PlaceOutcome> replace(
+    String profileId,
+    String roomId,
+    String placementId,
+    String newItemId,
+  ) => _notify(_e.replace(profileId, roomId, placementId, newItemId));
+
+  /// Removes a placed object.
+  Future<void> remove(
+    String profileId,
+    String roomId,
+    String placementId,
+  ) async {
+    await _e.remove(profileId, roomId, placementId);
+    _kit._changes.add(null);
+  }
+
+  /// Removes everything from a room.
+  Future<void> clear(String profileId, String roomId) async {
+    await _e.clear(profileId, roomId);
+    _kit._changes.add(null);
+  }
+
+  /// Tap behavior of an item.
+  InteractionSpec interaction(String itemId) => _e.interaction(itemId);
 }

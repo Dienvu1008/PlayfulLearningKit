@@ -68,11 +68,10 @@ void main() {
     expect(progress.level.level, 2);
 
     final inv = await kit.inventory.list('kid_1');
-    expect(inv.map((i) => i.definition.id).toSet(), {
-      'sticker_star',
-      'sticker_rocket',
-      'character_bolt',
-    });
+    expect(
+      inv.map((i) => i.definition.id),
+      containsAll(['sticker_star', 'sticker_rocket', 'character_bolt']),
+    );
     expect(
       inv.firstWhere((i) => i.definition.id == 'sticker_star').entry.origin,
       'rule:first_completion',
@@ -93,7 +92,7 @@ void main() {
     );
     progress = (await kit.progress.of('kid_1'))!;
     expect(progress.xp, 50);
-    expect((await kit.inventory.list('kid_1')).length, 3);
+    expect((await kit.inventory.list('kid_1')).length, 6);
     final replay = await kit.events.report(
       eventId: 'evt_001',
       eventType: 'exercise_completed',
@@ -306,4 +305,83 @@ void main() {
     expect(kit.characters.animation('char_pip', 'play').preset, 'bounce');
     await kit.close();
   });
+
+  test(
+    'room: decorate, restart, layout restored; collections unaffected',
+    () async {
+      var kit = await PlayfulLearningKit.initialize(
+        configuration: _config('learning_demo', SqliteRepository.open(dbPath)),
+      );
+      await kit.profiles.ensure('kid_1', displayName: 'Mai');
+      expect(await kit.rooms.list('kid_1'), isEmpty);
+      expect(await kit.rooms.view('kid_1', 'room_bedroom'), isNull);
+
+      await kit.events.report(
+        eventId: 'e1',
+        eventType: 'exercise_completed',
+        profileId: 'kid_1',
+        activityId: 'a1',
+        occurredAt: DateTime.utc(2026, 3, 1),
+        completed: true,
+      );
+      expect((await kit.rooms.list('kid_1')).single.id, 'room_bedroom');
+      final tray = await kit.rooms.tray('kid_1', 'room_bedroom');
+      expect(
+        tray.keys.map((i) => i.id),
+        containsAll(['bed_blue', 'poster_rocket', 'sticker_star']),
+      );
+
+      final bed = await kit.rooms.place(
+        'kid_1',
+        'room_bedroom',
+        'bed_blue',
+        0.3,
+        0.85,
+      );
+      final poster = await kit.rooms.place(
+        'kid_1',
+        'room_bedroom',
+        'poster_rocket',
+        0.7,
+        0.3,
+      );
+      final star = await kit.rooms.place(
+        'kid_1',
+        'room_bedroom',
+        'sticker_star',
+        0.5,
+        0.2,
+      );
+      expect([bed.isOk, poster.isOk, star.isOk], [true, true, true]);
+      await kit.rooms.move(
+        'kid_1',
+        'room_bedroom',
+        star.placement!.id,
+        0.55,
+        0.25,
+      );
+      await kit.rooms.remove('kid_1', 'room_bedroom', poster.placement!.id);
+      expect(
+        (await kit.rooms.place(
+          'kid_1',
+          'room_bedroom',
+          'bed_blue',
+          0.5,
+          0.8,
+        )).rejection,
+        PlaceRejection.noneLeft,
+      );
+      await kit.close();
+
+      kit = await PlayfulLearningKit.initialize(
+        configuration: _config('learning_demo', SqliteRepository.open(dbPath)),
+      );
+      final view = (await kit.rooms.view('kid_1', 'room_bedroom'))!;
+      expect(view.objects.map((o) => o.item.id), ['bed_blue', 'sticker_star']);
+      final restoredStar = view.objects.last.placement;
+      expect([restoredStar.x, restoredStar.y], [0.55, 0.25]);
+      expect(view.objects.first.placement.x, closeTo(0.3, 1e-9));
+      await kit.close();
+    },
+  );
 }

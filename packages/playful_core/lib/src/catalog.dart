@@ -1,5 +1,6 @@
 import 'characters.dart';
 import 'json_reader.dart';
+import 'rooms.dart';
 
 /// Who made an asset and under which terms it may be used.
 class AssetProvenance {
@@ -305,10 +306,13 @@ class ContentCatalog {
     List<CollectionDefinition> collections = const [],
     List<AssetRef> assets = const [],
     List<CharacterDefinition> characters = const [],
+    List<RoomDefinition> rooms = const [],
   }) : items = List.unmodifiable(items),
        collections = List.unmodifiable(collections),
        assets = List.unmodifiable(assets),
        characters = List.unmodifiable(characters),
+       rooms = List.unmodifiable(rooms),
+       _roomsById = {for (final r in rooms) r.id: r},
        _itemsById = {for (final i in items) i.id: i},
        _collectionsById = {for (final c in collections) c.id: c},
        _charactersById = {for (final c in characters) c.id: c},
@@ -338,6 +342,7 @@ class ContentCatalog {
         for (final c in r.objects('characters'))
           CharacterDefinition.fromJson(c),
       ],
+      rooms: [for (final x in r.objects('rooms')) RoomDefinition.fromJson(x)],
     );
   }
 
@@ -368,6 +373,13 @@ class ContentCatalog {
 
   /// Characters.
   final List<CharacterDefinition> characters;
+
+  /// Rooms.
+  final List<RoomDefinition> rooms;
+  final Map<String, RoomDefinition> _roomsById;
+
+  /// Room by id, or null.
+  RoomDefinition? room(String id) => _roomsById[id];
 
   final Map<String, ItemDefinition> _itemsById;
   final Map<String, CollectionDefinition> _collectionsById;
@@ -404,6 +416,20 @@ class ContentCatalog {
     dupes('collection', collections.map((e) => e.id));
     dupes('asset', assets.map((e) => e.id));
     dupes('character', characters.map((e) => e.id));
+    dupes('room', rooms.map((e) => e.id));
+    for (final r in rooms) {
+      if (_assetsById[r.backgroundAssetId] == null) {
+        problems.add(
+          'room "${r.id}" references missing asset "${r.backgroundAssetId}"',
+        );
+      }
+      final u = r.unlockItemId;
+      if (u != null && _itemsById[u] == null) {
+        problems.add('room "${r.id}" unlock item "$u" does not exist');
+      }
+      dupes('area in room "${r.id}"', r.areas.map((a) => a.id));
+      if (r.areas.isEmpty) problems.add('room "${r.id}" has no areas');
+    }
     for (final c in characters) {
       if (_itemsById[c.unlockItemId] == null) {
         problems.add(
@@ -443,6 +469,13 @@ class ContentCatalog {
       } on ConfigException catch (e) {
         problems.add(
           'item "${i.id}" has invalid equip data: ${e.path} ${e.message}',
+        );
+      }
+      try {
+        PlaceSpec.of(i);
+      } on ConfigException catch (e) {
+        problems.add(
+          'item "${i.id}" has invalid place data: ${e.path} ${e.message}',
         );
       }
     }
@@ -487,5 +520,6 @@ class ContentCatalog {
     'collections': [for (final c in collections) c.toJson()],
     'assets': [for (final a in assets) a.toJson()],
     'characters': [for (final c in characters) c.toJson()],
+    'rooms': [for (final r in rooms) r.toJson()],
   };
 }

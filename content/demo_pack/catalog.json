@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pack_id": "demo_space",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "assets": [
     {
       "id": "asset_sticker_star",
@@ -317,6 +317,111 @@
       },
       "sha256": "0bf5e3b85ca00a966b9949dcaf080cf9ea33b57983aed1d43f27e6adf0cab968",
       "bytes": 486
+    },
+    {
+      "id": "asset_bg_bedroom",
+      "path": "assets/room/bg_bedroom.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "b505c1ec4d33d3aa8091c63810b41f7baa5856bc5161b7bf0bc065e179a02f16",
+      "bytes": 963,
+      "width": 400,
+      "height": 300
+    },
+    {
+      "id": "asset_bed_blue",
+      "path": "assets/room/bed_blue.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "c94abf1282ad045240fce1f440801df88645fbad87c45634b335c3d802c15b35",
+      "bytes": 686,
+      "width": 200,
+      "height": 120
+    },
+    {
+      "id": "asset_rug_star",
+      "path": "assets/room/rug_star.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "021bbe97cc32ba703005fb2d2211335bd57f99d40c37782797185fac5cff8137",
+      "bytes": 375,
+      "width": 160,
+      "height": 60
+    },
+    {
+      "id": "asset_lamp_floor",
+      "path": "assets/room/lamp_floor.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "f4e34f0343d701acc23058f1670a60ee9367aabc09c7d6898f1ce1be2611e8df",
+      "bytes": 403,
+      "width": 60,
+      "height": 160
+    },
+    {
+      "id": "asset_plant_pot",
+      "path": "assets/room/plant_pot.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "c0dcb472f202539657c71a2d0e6842f0e0ebe1549ba55efedd5ca2f2e1808de3",
+      "bytes": 466,
+      "width": 80,
+      "height": 100
+    },
+    {
+      "id": "asset_poster_rocket",
+      "path": "assets/room/poster_rocket.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "5d1245229fda0a6bbe1019ee309b5641a5bf12a94866a42c150c4b70047a3204",
+      "bytes": 745,
+      "width": 100,
+      "height": 130
+    },
+    {
+      "id": "asset_clock_wall",
+      "path": "assets/room/clock_wall.svg",
+      "format": "svg",
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "273f84f86633f16dc6b6ad8170f5efbd99a74374ec6959345dd06a46c54327c4",
+      "bytes": 408,
+      "width": 80,
+      "height": 80
     }
   ],
   "items": [
@@ -333,7 +438,15 @@
       "thumbnail": "asset_sticker_star",
       "assets": [
         "asset_sticker_star"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "sticker_rocket",
@@ -348,7 +461,15 @@
       "thumbnail": "asset_sticker_rocket",
       "assets": [
         "asset_sticker_rocket"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "sticker_moon",
@@ -363,7 +484,15 @@
       "thumbnail": "asset_sticker_moon",
       "assets": [
         "asset_sticker_moon"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "sticker_planet",
@@ -378,7 +507,15 @@
       "thumbnail": "asset_sticker_planet",
       "assets": [
         "asset_sticker_planet"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "sticker_comet",
@@ -393,7 +530,15 @@
       "thumbnail": "asset_sticker_comet",
       "assets": [
         "asset_sticker_comet"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "sticker_alien",
@@ -408,7 +553,15 @@
       "thumbnail": "asset_sticker_alien",
       "assets": [
         "asset_sticker_alien"
-      ]
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09
+        }
+      }
     },
     {
       "id": "badge_space_explorer",
@@ -595,6 +748,175 @@
           "z": 12
         }
       }
+    },
+    {
+      "id": "room_my_bedroom",
+      "name": "My Bedroom",
+      "description": "A room of your own to decorate.",
+      "category": "environment",
+      "tags": [
+        "room",
+        "bedroom"
+      ],
+      "rarity": "special",
+      "thumbnail": "asset_bg_bedroom",
+      "assets": [
+        "asset_bg_bedroom"
+      ]
+    },
+    {
+      "id": "bed_blue",
+      "name": "Blue Bed",
+      "description": "Soft and cosy.",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "floor"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_bed_blue",
+      "assets": [
+        "asset_bed_blue"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "floor"
+          ],
+          "width": 0.3
+        }
+      }
+    },
+    {
+      "id": "rug_star",
+      "name": "Star Rug",
+      "description": "A rug with a golden star.",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "floor"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_rug_star",
+      "assets": [
+        "asset_rug_star"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "floor"
+          ],
+          "width": 0.26
+        }
+      }
+    },
+    {
+      "id": "lamp_floor",
+      "name": "Tall Lamp",
+      "description": "Gives a warm glow.",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "floor"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_lamp_floor",
+      "assets": [
+        "asset_lamp_floor"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "floor"
+          ],
+          "width": 0.08,
+          "interaction": {
+            "preset": "pulse",
+            "message": "The lamp glows warmly."
+          }
+        }
+      }
+    },
+    {
+      "id": "plant_pot",
+      "name": "Leafy Plant",
+      "description": "It likes sunshine.",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "floor"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_plant_pot",
+      "assets": [
+        "asset_plant_pot"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "floor"
+          ],
+          "width": 0.1,
+          "interaction": {
+            "preset": "wiggle",
+            "message": "The plant waves hello."
+          }
+        }
+      }
+    },
+    {
+      "id": "poster_rocket",
+      "name": "Rocket Poster",
+      "description": "To the stars!",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "wall"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_poster_rocket",
+      "assets": [
+        "asset_poster_rocket"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.14,
+          "interaction": {
+            "preset": "bounce",
+            "message": "Blast off!"
+          }
+        }
+      }
+    },
+    {
+      "id": "clock_wall",
+      "name": "Round Clock",
+      "description": "Tick tock.",
+      "category": "furniture",
+      "tags": [
+        "furniture",
+        "wall"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_clock_wall",
+      "assets": [
+        "asset_clock_wall"
+      ],
+      "attributes": {
+        "place": {
+          "areas": [
+            "wall"
+          ],
+          "width": 0.09,
+          "interaction": {
+            "preset": "wiggle",
+            "message": "Tick tock, tick tock."
+          }
+        }
+      }
     }
   ],
   "collections": [
@@ -705,6 +1027,35 @@
           "preset": "bounce",
           "duration_ms": 700,
           "loop": true
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room_bedroom",
+      "name": "My Bedroom",
+      "description": "Decorate with what you have found.",
+      "theme": "bedroom",
+      "background": "asset_bg_bedroom",
+      "aspect_ratio": 1.3333333333333333,
+      "unlock_item": "room_my_bedroom",
+      "areas": [
+        {
+          "id": "wall",
+          "kind": "wall",
+          "x": 0,
+          "y": 0.05,
+          "w": 1,
+          "h": 0.5
+        },
+        {
+          "id": "floor",
+          "kind": "floor",
+          "x": 0,
+          "y": 0.6,
+          "w": 1,
+          "h": 0.4
         }
       ]
     }

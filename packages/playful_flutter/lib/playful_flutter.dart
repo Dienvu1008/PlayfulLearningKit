@@ -7,5 +7,6 @@ export 'src/characters_ui.dart';
 export 'src/content_pack.dart';
 export 'src/gallery.dart' show GalleryPage, ItemDetailPage;
 export 'src/renderer.dart';
+export 'src/room_ui.dart';
 export 'src/scope.dart';
 export 'src/widgets.dart';

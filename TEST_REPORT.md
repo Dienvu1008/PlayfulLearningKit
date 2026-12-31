@@ -47,3 +47,14 @@ Local note: after Windows or Android builds, `flutter test` in the app can fail 
 | flutter analyze | no issues |
 
 Total: 134 automated tests. Windows integration test not re-run locally this milestone (CI runs it). Characters are 2D only; interactions are limited to animation presets.
+
+## Milestone 5: rooms (Phase 05)
+
+| Suite | Result |
+|-------|--------|
+| playful_core | 92 passed |
+| playful_kit | 7 passed |
+| playful_flutter | 29 passed |
+| examples/learning_app widget test | 1 passed |
+| Windows integration test (native app, real SQLite, restart restores room) | 1 passed |
+| flutter analyze | no issues |

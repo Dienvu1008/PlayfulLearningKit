@@ -60,6 +60,14 @@
                                             {
                                                 "type":  "item",
                                                 "item":  "character_bolt"
+                                            },
+                                            {
+                                                "type":  "item",
+                                                "item":  "room_my_bedroom"
+                                            },
+                                            {
+                                                "type":  "item",
+                                                "item":  "bed_blue"
                                             }
                                         ]
                          },
@@ -92,6 +100,10 @@
                                             {
                                                 "type":  "item",
                                                 "item":  "sticker_planet"
+                                            },
+                                            {
+                                                "type":  "item",
+                                                "item":  "lamp_floor"
                                             }
                                         ]
                          },
@@ -131,6 +143,10 @@
                                             {
                                                 "type":  "item",
                                                 "item":  "sticker_moon"
+                                            },
+                                            {
+                                                "type":  "item",
+                                                "item":  "plant_pot"
                                             }
                                         ]
                          },
@@ -163,6 +179,10 @@
                                              {
                                                  "type":  "xp",
                                                  "amount":  20
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "poster_rocket"
                                              }
                                          ]
                          },
@@ -199,6 +219,10 @@
                                              {
                                                  "type":  "item",
                                                  "item":  "hat_party"
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "rug_star"
                                              }
                                          ]
                          },
@@ -217,6 +241,10 @@
                                              {
                                                  "type":  "item",
                                                  "item":  "scarf_red"
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "clock_wall"
                                              }
                                          ]
                          },
@@ -237,10 +265,10 @@
                          {
                              "id":  "collector",
                              "title":  "Collector",
-                             "description":  "Own 4 items.",
+                             "description":  "Own 10 items.",
                              "category":  "collection",
                              "metric":  "items.owned",
-                             "threshold":  4
+                             "threshold":  10
                          },
                          {
                              "id":  "many_worlds",

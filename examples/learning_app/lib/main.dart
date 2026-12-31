@@ -95,6 +95,7 @@ class _HomeShellState extends State<HomeShell> {
           ActivitiesPage(),
           GalleryPage(categories: {'sticker', 'badge'}),
           CharactersPage(),
+          RoomPage(),
         ],
       ),
     ),
@@ -108,6 +109,8 @@ class _HomeShellState extends State<HomeShell> {
           label: 'Gallery',
         ),
         NavigationDestination(icon: Icon(Icons.pets), label: 'Friends'),
+        NavigationDestination(icon: Icon(Icons.bed), label: 'Room'),
+        NavigationDestination(icon: Icon(Icons.bed), label: 'Room'),
       ],
     ),
   );

@@ -14,4 +14,6 @@ export 'src/memory_repository.dart';
 export 'src/models.dart';
 export 'src/processor.dart';
 export 'src/repository.dart';
+export 'src/room_engine.dart';
+export 'src/rooms.dart';
 export 'src/scoring.dart';
