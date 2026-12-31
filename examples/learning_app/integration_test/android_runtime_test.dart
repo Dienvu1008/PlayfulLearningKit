@@ -36,11 +36,17 @@ Future<void> _waitFor(WidgetTester t, Finder f, {int seconds = 30}) async {
 
 /// Closes queued reward celebrations (many events produce many dialogs).
 Future<int> _dismissCelebrations(WidgetTester t) async {
-  var n = 0;
-  for (var i = 0; i < 60; i++) {
+  // Dialogs appear one after another with a short gap, and slower devices
+  // make the gap longer. Stop only after several consecutive empty checks.
+  var n = 0, quiet = 0;
+  for (var i = 0; i < 200 && quiet < 6; i++) {
     await _pumpFor(t, const Duration(milliseconds: 400));
     final yay = find.text('Yay!');
-    if (yay.evaluate().isEmpty) break;
+    if (yay.evaluate().isEmpty) {
+      quiet++;
+      continue;
+    }
+    quiet = 0;
     await t.tap(yay.first);
     n++;
   }
