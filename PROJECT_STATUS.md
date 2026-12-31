@@ -20,6 +20,9 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Rooms: catalog, placement rules with snapping, normalized layouts, persistence, drag/tap/nudge UI, interactions | Unit tested (24 engine tests), SDK tested with SQLite restart, widget tested (6), Windows integration tested (restore after restart) | `room_engine_test.dart`, `room_ui_test.dart`, `integration_test/persistence_test.dart` |
 | GLB inspection and budgets (validator, `inspect` command) | Unit tested (12 tests) | `tools/content_tool/test/glb_test.dart` |
 | 3D viewer (three_js): load, orbit, clips, stats, fallback, disposal | Windows: platform verified by native integration test with captured screenshot. Android: builds, **not run** (no device). Release-mode and device performance: **not measured** | `examples/viewer_3d_demo/integration_test`, `docs/RENDERING.md` |
-| Second consumer app (Math Demo) | Not started | Phase 07 |
+| Second consumer app (Math Demo), shared kit, source preserved, origin ownership | Widget tested (2), kit integration tested with a shared SQLite file | `examples/math_app/test`, `ecosystem_test.dart` |
+| Backup, restore, sync interface (`ProfileSnapshot`, `SyncTransport`) | Integration tested (round trip, conflict refusal, transport double). No real transport shipped | `ecosystem_test.dart` |
+| Wire and API compatibility guards (golden event hash, API surface test) | Unit tested | `ecosystem_test.dart` |
+| Database migrations (v1 to v2, rollback on failure, newer DB refused) | Unit tested on Windows | `migration_test.dart` |
 
 License: pending owner decision.

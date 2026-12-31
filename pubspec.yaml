@@ -11,4 +11,5 @@ workspace:
   - content/demo_pack
   - tools/content_tool
   - examples/learning_app
+  - examples/math_app
   - examples/viewer_3d_demo

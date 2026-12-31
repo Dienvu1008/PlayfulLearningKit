@@ -72,3 +72,16 @@ Total: 134 automated tests. Windows integration test not re-run locally this mil
 | flutter analyze | no issues |
 
 Total automated tests: 184 (183 unit/widget, plus 3 integration tests run on Windows across the learning and viewer apps are counted separately: learning persistence 1, viewer 1).
+
+## Milestone 7: ecosystem (Phase 07)
+
+| Suite | Result |
+|-------|--------|
+| playful_core | 92 passed |
+| playful_storage_sqlite | 20 passed (5 migration tests) |
+| playful_kit | 21 passed (compat, ownership, backup, milestones) |
+| tools/content_tool | 34 passed |
+| playful_flutter | 29 passed |
+| playful_render_3d | 5 passed |
+| learning_app / math_app / viewer_3d_demo widget tests | 1 / 2 / 1 passed |
+| flutter analyze | no issues |

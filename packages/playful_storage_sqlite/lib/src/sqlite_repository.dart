@@ -32,12 +32,19 @@ class SqliteRepository implements PlayfulRepository {
   SqliteRepository._(this._db);
 
   /// Opens (and migrates) the database at [path].
-  factory SqliteRepository.open(String path) =>
-      SqliteRepository._(_prepare(sqlite3.open(path)));
+  ///
+  /// [migrationScripts] replaces the built-in schema history and exists for
+  /// migration tests only.
+  factory SqliteRepository.open(
+    String path, {
+    List<String>? migrationScripts,
+  }) => SqliteRepository._(
+    _prepare(sqlite3.open(path), migrationScripts ?? migrations),
+  );
 
   /// Opens a private in-memory database, mainly for tests.
   factory SqliteRepository.inMemory() =>
-      SqliteRepository._(_prepare(sqlite3.openInMemory()));
+      SqliteRepository._(_prepare(sqlite3.openInMemory(), migrations));
 
   /// Highest schema version of this build.
   static int get schemaVersion => migrations.length;
@@ -46,19 +53,19 @@ class SqliteRepository implements PlayfulRepository {
   Future<void> _queue = Future.value();
   static final _inTx = Object();
 
-  static Database _prepare(Database db) {
+  static Database _prepare(Database db, List<String> scripts) {
     try {
       db.execute('PRAGMA foreign_keys = ON');
       db.execute('PRAGMA journal_mode = WAL');
       final current =
           db.select('PRAGMA user_version').first.values.first as int;
-      if (current > migrations.length) {
-        throw DatabaseTooNewException(current, migrations.length);
+      if (current > scripts.length) {
+        throw DatabaseTooNewException(current, scripts.length);
       }
-      for (var v = current; v < migrations.length; v++) {
+      for (var v = current; v < scripts.length; v++) {
         db.execute('BEGIN IMMEDIATE');
         try {
-          db.execute(migrations[v]);
+          db.execute(scripts[v]);
           db.execute('PRAGMA user_version = ${v + 1}');
           db.execute('COMMIT');
         } catch (_) {
@@ -256,6 +263,24 @@ class SqliteRepository implements PlayfulRepository {
       lastSeenAt: _d(r['last_seen_at']),
     );
   }
+
+  @override
+  Future<List<ActivityProgress>> listActivityProgress(String profileId) async =>
+      [
+        for (final r in _db.select(
+          'SELECT * FROM activity_progress WHERE profile_id = ? ORDER BY activity_id',
+          [profileId],
+        ))
+          ActivityProgress(
+            profileId: profileId,
+            activityId: r['activity_id'] as String,
+            attempts: r['attempts'] as int,
+            bestScore: r['best_score'] as int,
+            lastScore: r['last_score'] as int,
+            firstSeenAt: _d(r['first_seen_at']),
+            lastSeenAt: _d(r['last_seen_at']),
+          ),
+      ];
 
   @override
   Future<void> saveActivityProgress(ActivityProgress p) async => _db.execute(

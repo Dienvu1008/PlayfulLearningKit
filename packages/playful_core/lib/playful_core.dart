@@ -17,3 +17,4 @@ export 'src/repository.dart';
 export 'src/room_engine.dart';
 export 'src/rooms.dart';
 export 'src/scoring.dart';
+export 'src/snapshot.dart';

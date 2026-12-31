@@ -117,6 +117,8 @@ void runRepositoryContract(
         ),
       );
       expect((await repo.getActivityProgress('p1', 'x'))!.bestScore, 80);
+      expect((await repo.listActivityProgress('p1')).single.activityId, 'x');
+      expect(await repo.listActivityProgress('p2'), isEmpty);
 
       for (var i = 1; i <= 3; i++) {
         await repo.addXpTransaction(

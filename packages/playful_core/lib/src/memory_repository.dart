@@ -113,6 +113,11 @@ class InMemoryRepository implements PlayfulRepository {
       _activities[_ak(p, a)];
 
   @override
+  Future<List<ActivityProgress>> listActivityProgress(String profileId) async =>
+      _activities.values.where((a) => a.profileId == profileId).toList()
+        ..sort((a, b) => a.activityId.compareTo(b.activityId));
+
+  @override
   Future<void> saveActivityProgress(ActivityProgress p) async =>
       _activities[_ak(p.profileId, p.activityId)] = p;
 

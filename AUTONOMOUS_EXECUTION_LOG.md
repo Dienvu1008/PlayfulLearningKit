@@ -45,3 +45,10 @@
 - Environment changes made on this machine: installed Android SDK component cmake;3.31.4 with sdkmanager (needed by flutter_angle). `flutter clean` was run in examples/learning_app earlier. No global Flutter upgrade.
 - Fixed: xml version conflict between content tool and three_js (range widened to >=6.5 <8).
 - Limits: 12 fps debug on Windows (not tuned), Android not run, no LOD or shared cache.
+
+## Milestone 7: multi-application ecosystem (Phase 07)
+
+- Implemented: Math Demo app (appId math_demo), ProfileSnapshot export/restore with conflict refusal, SyncTransport interface (no implementation), BackupApi, listActivityProgress on the repository contract, migration injection point for tests, docs/ECOSYSTEM.md.
+- Tests added: ecosystem_test (13), milestone_test (1), migration_test (5), math app (2). Golden payload hash verified independently with SHA-256.
+- Finding: separate apps on Android/iOS are sandboxed, so they do not share a store by default. Documented honestly with the supported options.
+- Not done: merging divergent snapshots, a real sync transport, guardian gate.

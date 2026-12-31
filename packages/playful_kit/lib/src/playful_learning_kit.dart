@@ -84,6 +84,7 @@ class PlayfulLearningKit {
     collections = CollectionApi._(this);
     characters = CharacterApi._(this);
     rooms = RoomApi._(this);
+    backup = BackupApi._(this);
   }
 
   /// Version of this public API. Changes only with breaking changes.
@@ -157,6 +158,9 @@ class PlayfulLearningKit {
 
   /// Rooms and decoration.
   late final RoomApi rooms;
+
+  /// Export, restore and optional sync of a profile.
+  late final BackupApi backup;
 
   /// Content definitions in use.
   ContentCatalog get catalog => configuration.catalog;
@@ -533,4 +537,41 @@ class RoomApi {
 
   /// Tap behavior of an item.
   InteractionSpec interaction(String itemId) => _e.interaction(itemId);
+}
+
+/// Backup, restore and (when an app supplies a transport) sync of profiles.
+///
+/// Nothing leaves the device unless the app calls [pushTo] with its own
+/// [SyncTransport]. Do that only with the guardian's consent.
+class BackupApi {
+  BackupApi._(this._kit);
+  final PlayfulLearningKit _kit;
+
+  /// A consistent copy of everything stored for [profileId], or null if the
+  /// profile does not exist.
+  Future<ProfileSnapshot?> export(String profileId) =>
+      ProfileSnapshot.export(_kit._repo, profileId, now: _kit._now());
+
+  /// Restores [snapshot] as a new profile. Throws [SnapshotConflictException]
+  /// if the profile already exists. Data is never merged or overwritten.
+  Future<void> restore(ProfileSnapshot snapshot) async {
+    await snapshot.restore(_kit._repo);
+    _kit._changes.add(null);
+  }
+
+  /// Uploads a snapshot of [profileId] through [transport].
+  Future<void> pushTo(SyncTransport transport, String profileId) async {
+    final s = await export(profileId);
+    if (s == null) throw StateError('Unknown profile "$profileId"');
+    await transport.push(s);
+  }
+
+  /// Downloads and restores [profileId] from [transport] into this store.
+  /// Returns false when the transport has no copy.
+  Future<bool> restoreFrom(SyncTransport transport, String profileId) async {
+    final s = await transport.pull(profileId);
+    if (s == null) return false;
+    await restore(s);
+    return true;
+  }
 }

@@ -51,6 +51,9 @@ abstract class PlayfulRepository {
     String activityId,
   );
 
+  /// All activity history of a profile.
+  Future<List<ActivityProgress>> listActivityProgress(String profileId);
+
   /// Inserts or replaces activity history.
   Future<void> saveActivityProgress(ActivityProgress p);
 
