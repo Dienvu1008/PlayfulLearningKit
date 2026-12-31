@@ -13,6 +13,8 @@ PlayfulConfiguration _config(String appId, PlayfulRepository repo) =>
       gamificationJson: File('$_pack/gamification.json').readAsStringSync(),
       catalogJson: File('$_pack/catalog.json').readAsStringSync(),
       clock: () => DateTime.utc(2026, 3, 1),
+      // These tests cover data behavior; guardian checks are in guardian_test.
+      guardian: CallbackGuardian((_) async => true),
     );
 
 PlayfulEvent _event(
@@ -163,7 +165,7 @@ void main() {
 
     test('public API surface compiles and behaves (signature guard)', () async {
       // Touches every documented entry point; a breaking rename fails here.
-      expect(PlayfulLearningKit.apiVersion, 1);
+      expect(PlayfulLearningKit.apiVersion, 2);
       final kit = await PlayfulLearningKit.initialize(
         configuration: _config('math_demo', SqliteRepository.inMemory()),
       );

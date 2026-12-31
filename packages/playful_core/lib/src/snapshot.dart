@@ -1,5 +1,4 @@
 import 'models.dart';
-import 'repository.dart';
 
 /// Thrown when a snapshot cannot be restored without overwriting data.
 class SnapshotConflictException implements Exception {
@@ -262,75 +261,6 @@ class ProfileSnapshot {
     'counters': counters,
     'documents': documents,
   };
-
-  /// Reads everything about [profileId] from [repo]. Returns null for an
-  /// unknown profile. Runs in one transaction so the copy is consistent.
-  static Future<ProfileSnapshot?> export(
-    PlayfulRepository repo,
-    String profileId, {
-    DateTime? now,
-  }) => repo.transaction(() async {
-    final p = await repo.getProfile(profileId);
-    if (p == null) return null;
-    final ledger = await repo.listXpTransactions(profileId, limit: 1 << 30);
-    final events = await repo.listEventRecords(profileId, limit: 1 << 30);
-    return ProfileSnapshot(
-      exportedAt: (now ?? DateTime.now()).toUtc(),
-      profile: p,
-      events: events.reversed.toList(),
-      xpLedger: ledger.reversed.toList(),
-      grants: await repo.listGrants(profileId),
-      inventory: await repo.listInventory(profileId),
-      achievements: await repo.listAchievements(profileId),
-      activities: await repo.listActivityProgress(profileId),
-      counters: await repo.getCounters(profileId),
-      documents: {
-        for (final k in documentKinds)
-          k: await repo.listDocuments(profileId, k),
-      },
-    );
-  });
-
-  /// Writes this snapshot into [repo] as a new profile.
-  ///
-  /// Refuses (throws [SnapshotConflictException], changing nothing) if the
-  /// profile already exists, so a restore can never overwrite or silently
-  /// merge into existing progress.
-  Future<void> restore(PlayfulRepository repo) => repo.transaction(() async {
-    if (await repo.getProfile(profile.id) != null) {
-      throw SnapshotConflictException(
-        'Profile "${profile.id}" already exists in this store. '
-        'Restore into an empty store or choose another profile id.',
-      );
-    }
-    await repo.saveProfile(profile);
-    for (final e in events) {
-      await repo.addEventRecord(e);
-    }
-    for (final x in xpLedger) {
-      await repo.addXpTransaction(x);
-    }
-    for (final g in grants) {
-      await repo.tryAddGrant(g);
-    }
-    for (final i in inventory) {
-      await repo.saveInventoryEntry(i);
-    }
-    for (final a in achievements) {
-      await repo.saveAchievement(a);
-    }
-    for (final a in activities) {
-      await repo.saveActivityProgress(a);
-    }
-    for (final c in counters.entries) {
-      await repo.setCounter(profile.id, c.key, c.value);
-    }
-    for (final k in documents.entries) {
-      for (final d in k.value.entries) {
-        await repo.putDocument(profile.id, k.key, d.key, d.value);
-      }
-    }
-  });
 }
 
 /// Moves snapshots to and from somewhere else (a server, a file share, another

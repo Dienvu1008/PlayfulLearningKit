@@ -1,6 +1,6 @@
 name: playful_storage_sqlite
 description: SQLite implementation of PlayfulRepository for PlayfulLearningKit. Pure Dart.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 resolution: workspace
 environment:
