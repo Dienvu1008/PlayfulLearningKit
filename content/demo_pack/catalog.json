@@ -1,0 +1,245 @@
+{
+    "schema_version":  1,
+    "pack_id":  "demo_space",
+    "version":  "1.0.0",
+    "assets":  [
+                   {
+                       "id":  "asset_sticker_star",
+                       "path":  "assets/stickers/sticker_star.svg",
+                       "format":  "svg",
+                       "sha256":  "5005998e0bd5033d8f8d033cb84dc2a0e08617cf8940c61eb0badc8d81947d63",
+                       "bytes":  470,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_sticker_rocket",
+                       "path":  "assets/stickers/sticker_rocket.svg",
+                       "format":  "svg",
+                       "sha256":  "a034052c77f2cf7fa9c04b3b32204999beca277455103d29f6074fe7be5c2b48",
+                       "bytes":  515,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_sticker_moon",
+                       "path":  "assets/stickers/sticker_moon.svg",
+                       "format":  "svg",
+                       "sha256":  "6759a349eff811cf461348945e0013fad24de1bae15101e492d8f0bd3c6cd9b7",
+                       "bytes":  423,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_sticker_planet",
+                       "path":  "assets/stickers/sticker_planet.svg",
+                       "format":  "svg",
+                       "sha256":  "c74c89914cd11d86821265931510b5f87ba2e2593bc1e222f5d933dd1cadd49d",
+                       "bytes":  453,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_sticker_comet",
+                       "path":  "assets/stickers/sticker_comet.svg",
+                       "format":  "svg",
+                       "sha256":  "c11de5301553a8e66b6f1325efaaec946487af81f033e6e839d53b59b82450fb",
+                       "bytes":  476,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_sticker_alien",
+                       "path":  "assets/stickers/sticker_alien.svg",
+                       "format":  "svg",
+                       "sha256":  "8f8b698227172cb3b0d0a6097c153c71f3635c29d24106944dc3600745569ae2",
+                       "bytes":  541,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   },
+                   {
+                       "id":  "asset_badge_space_explorer",
+                       "path":  "assets/stickers/badge_space_explorer.svg",
+                       "format":  "svg",
+                       "sha256":  "c8c1ad23a40e26b0202260f991bfa21ddfb79c6f706604c20a218dda20fa7cb5",
+                       "bytes":  416,
+                       "width":  128,
+                       "height":  128,
+                       "provenance":  {
+                                          "creator":  "PlayfulLearningKit contributors",
+                                          "source":  "original",
+                                          "license":  "LicenseRef-Pending-Owner-Decision",
+                                          "modifications":  "none"
+                                      }
+                   }
+               ],
+    "items":  [
+                  {
+                      "id":  "sticker_star",
+                      "name":  "Happy Star",
+                      "description":  "A cheerful star for your first activity.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "star"
+                               ],
+                      "rarity":  "common",
+                      "thumbnail":  "asset_sticker_star",
+                      "assets":  [
+                                     "asset_sticker_star"
+                                 ]
+                  },
+                  {
+                      "id":  "sticker_rocket",
+                      "name":  "Little Rocket",
+                      "description":  "Ready for liftoff.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "vehicle"
+                               ],
+                      "rarity":  "common",
+                      "thumbnail":  "asset_sticker_rocket",
+                      "assets":  [
+                                     "asset_sticker_rocket"
+                                 ]
+                  },
+                  {
+                      "id":  "sticker_moon",
+                      "name":  "Sleepy Moon",
+                      "description":  "The moon says well done.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "night"
+                               ],
+                      "rarity":  "common",
+                      "thumbnail":  "asset_sticker_moon",
+                      "assets":  [
+                                     "asset_sticker_moon"
+                                 ]
+                  },
+                  {
+                      "id":  "sticker_planet",
+                      "name":  "Ringed Planet",
+                      "description":  "A friendly planet with a ring.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "planet"
+                               ],
+                      "rarity":  "uncommon",
+                      "thumbnail":  "asset_sticker_planet",
+                      "assets":  [
+                                     "asset_sticker_planet"
+                                 ]
+                  },
+                  {
+                      "id":  "sticker_comet",
+                      "name":  "Rosy Comet",
+                      "description":  "Zooming across the sky.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "comet"
+                               ],
+                      "rarity":  "uncommon",
+                      "thumbnail":  "asset_sticker_comet",
+                      "assets":  [
+                                     "asset_sticker_comet"
+                                 ]
+                  },
+                  {
+                      "id":  "sticker_alien",
+                      "name":  "Friendly Alien",
+                      "description":  "Comes in peace and loves learning.",
+                      "category":  "sticker",
+                      "tags":  [
+                                   "space",
+                                   "character"
+                               ],
+                      "rarity":  "rare",
+                      "thumbnail":  "asset_sticker_alien",
+                      "assets":  [
+                                     "asset_sticker_alien"
+                                 ]
+                  },
+                  {
+                      "id":  "badge_space_explorer",
+                      "name":  "Space Explorer",
+                      "description":  "You found every space sticker!",
+                      "category":  "badge",
+                      "tags":  [
+                                   "space",
+                                   "badge"
+                               ],
+                      "rarity":  "special",
+                      "thumbnail":  "asset_badge_space_explorer",
+                      "assets":  [
+                                     "asset_badge_space_explorer"
+                                 ]
+                  }
+              ],
+    "collections":  [
+                        {
+                            "id":  "space",
+                            "name":  "Space Adventure",
+                            "description":  "Collect every sticker from the sky.",
+                            "thumbnail":  "asset_sticker_rocket",
+                            "items":  [
+                                          "sticker_star",
+                                          "sticker_rocket",
+                                          "sticker_moon",
+                                          "sticker_planet",
+                                          "sticker_comet",
+                                          "sticker_alien"
+                                      ],
+                            "rewards":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "badge_space_explorer"
+                                            },
+                                            {
+                                                "type":  "xp",
+                                                "amount":  50
+                                            }
+                                        ]
+                        }
+                    ]
+}

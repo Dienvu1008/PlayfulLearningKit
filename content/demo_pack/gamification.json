@@ -1,0 +1,229 @@
+{
+    "schema_version":  1,
+    "scoring":  {
+                    "completion_points":  40,
+                    "accuracy_points":  40,
+                    "effort_points":  10,
+                    "effort_min_attempts":  2,
+                    "difficulty_points":  {
+                                              "easy":  0,
+                                              "medium":  5,
+                                              "hard":  10
+                                          }
+                },
+    "levels":  {
+                   "type":  "thresholds",
+                   "thresholds":  [
+                                      0,
+                                      50,
+                                      120,
+                                      220,
+                                      350,
+                                      520,
+                                      740,
+                                      1000
+                                  ]
+               },
+    "xp_rules":  [
+                     {
+                         "id":  "participation",
+                         "xp":  10
+                     },
+                     {
+                         "id":  "completion",
+                         "conditions":  [
+                                            {
+                                                "op":  "eq",
+                                                "attr":  "completed",
+                                                "value":  true
+                                            }
+                                        ],
+                         "xp":  5,
+                         "score_factor":  0.2
+                     },
+                     {
+                         "id":  "improvement",
+                         "conditions":  [
+                                            {
+                                                "op":  "eq",
+                                                "attr":  "improved",
+                                                "value":  true
+                                            }
+                                        ],
+                         "xp":  5
+                     }
+                 ],
+    "reward_rules":  [
+                         {
+                             "id":  "first_completion",
+                             "conditions":  [
+                                                {
+                                                    "op":  "eq",
+                                                    "attr":  "completed",
+                                                    "value":  true
+                                                }
+                                            ],
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "sticker_star"
+                                            }
+                                        ]
+                         },
+                         {
+                             "id":  "accurate",
+                             "conditions":  [
+                                                {
+                                                    "op":  "gte",
+                                                    "attr":  "accuracy",
+                                                    "value":  0.9
+                                                }
+                                            ],
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "sticker_planet"
+                                            }
+                                        ]
+                         },
+                         {
+                             "id":  "brave_try",
+                             "conditions":  [
+                                                {
+                                                    "op":  "eq",
+                                                    "attr":  "difficulty",
+                                                    "value":  "hard"
+                                                }
+                                            ],
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "sticker_comet"
+                                            }
+                                        ]
+                         },
+                         {
+                             "id":  "lesson_done",
+                             "event_types":  [
+                                                 "lesson_completed"
+                                             ],
+                             "conditions":  [
+                                                {
+                                                    "op":  "eq",
+                                                    "attr":  "completed",
+                                                    "value":  true
+                                                }
+                                            ],
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "sticker_moon"
+                                            }
+                                        ]
+                         },
+                         {
+                             "id":  "reader",
+                             "event_types":  [
+                                                 "reading_activity_completed"
+                                             ],
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "sticker_alien"
+                                            }
+                                        ]
+                         }
+                     ],
+    "achievements":  [
+                         {
+                             "id":  "first_steps",
+                             "title":  "First steps",
+                             "description":  "Complete your first activity.",
+                             "category":  "milestone",
+                             "metric":  "activities.completed",
+                             "threshold":  1,
+                             "rewards":  [
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "sticker_rocket"
+                                             },
+                                             {
+                                                 "type":  "xp",
+                                                 "amount":  20
+                                             }
+                                         ]
+                         },
+                         {
+                             "id":  "keep_practicing",
+                             "title":  "Keep practicing",
+                             "description":  "Complete 10 activities.",
+                             "category":  "activity",
+                             "metric":  "activities.completed",
+                             "threshold":  10,
+                             "rewards":  [
+                                             {
+                                                 "type":  "xp",
+                                                 "amount":  40
+                                             }
+                                         ]
+                         },
+                         {
+                             "id":  "explorer",
+                             "title":  "Explorer",
+                             "description":  "Try 3 different kinds of activities.",
+                             "category":  "exploration",
+                             "metric":  "event_types.distinct",
+                             "threshold":  3,
+                             "rewards":  [
+                                             {
+                                                 "type":  "xp",
+                                                 "amount":  30
+                                             }
+                                         ]
+                         },
+                         {
+                             "id":  "regular",
+                             "title":  "Regular",
+                             "description":  "Learn on 3 different days.",
+                             "category":  "consistency",
+                             "metric":  "days.active",
+                             "threshold":  3,
+                             "rewards":  [
+                                             {
+                                                 "type":  "xp",
+                                                 "amount":  30
+                                             }
+                                         ]
+                         },
+                         {
+                             "id":  "xp_200",
+                             "title":  "Rising star",
+                             "description":  "Earn 200 XP.",
+                             "category":  "milestone",
+                             "metric":  "xp.total",
+                             "threshold":  200
+                         },
+                         {
+                             "id":  "collector",
+                             "title":  "Collector",
+                             "description":  "Own 4 items.",
+                             "category":  "collection",
+                             "metric":  "items.owned",
+                             "threshold":  4
+                         },
+                         {
+                             "id":  "many_worlds",
+                             "title":  "Many worlds",
+                             "description":  "Learn in 2 different apps.",
+                             "category":  "exploration",
+                             "metric":  "source_apps.distinct",
+                             "threshold":  2,
+                             "rewards":  [
+                                             {
+                                                 "type":  "xp",
+                                                 "amount":  40
+                                             }
+                                         ]
+                         }
+                     ]
+}

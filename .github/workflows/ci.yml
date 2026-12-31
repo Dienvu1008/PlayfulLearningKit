@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  dart:
+    name: Format, analyze, test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Format
+        if: matrix.os == 'ubuntu-latest'
+        run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze
+      - name: Test packages
+        shell: bash
+        run: |
+          for p in playful_core playful_storage_sqlite playful_kit; do
+            (cd packages/$p && dart test) || exit 1
+          done

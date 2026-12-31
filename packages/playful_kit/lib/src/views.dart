@@ -1,0 +1,87 @@
+import 'package:playful_core/playful_core.dart';
+
+/// XP and level of a profile, ready for display.
+class ProgressSnapshot {
+  /// Creates a snapshot.
+  const ProgressSnapshot(this.profile, this.level);
+
+  /// The profile record.
+  final Profile profile;
+
+  /// Level details computed with the active level curve.
+  final LevelProgress level;
+
+  /// Total XP.
+  int get xp => profile.xp;
+}
+
+/// An achievement definition with the profile's progress.
+class AchievementStatus {
+  /// Creates a status.
+  const AchievementStatus(this.definition, this.record);
+
+  /// Static definition.
+  final AchievementDefinition definition;
+
+  /// Stored record, null when no progress exists yet.
+  final AchievementRecord? record;
+
+  /// Current state.
+  AchievementState get state => record?.state ?? AchievementState.locked;
+
+  /// Counter value, capped at the threshold for display.
+  int get progress => (record?.progress ?? 0).clamp(0, definition.threshold);
+
+  /// 0..1 completion.
+  double get fraction => progress / definition.threshold;
+
+  /// When it was unlocked.
+  DateTime? get unlockedAt => record?.unlockedAt;
+}
+
+/// An owned item with its definition.
+class InventoryItem {
+  /// Creates an item view.
+  const InventoryItem(this.definition, this.entry);
+
+  /// Static definition.
+  final ItemDefinition definition;
+
+  /// Ownership record.
+  final InventoryEntry entry;
+}
+
+/// A collection with the profile's completion state.
+class CollectionStatus {
+  /// Creates a status.
+  const CollectionStatus({
+    required this.definition,
+    required this.items,
+    required this.ownedItemIds,
+    this.completedAt,
+  });
+
+  /// Static definition.
+  final CollectionDefinition definition;
+
+  /// Item definitions in collection order.
+  final List<ItemDefinition> items;
+
+  /// Ids of items the profile owns.
+  final Set<String> ownedItemIds;
+
+  /// When the collection was completed.
+  final DateTime? completedAt;
+
+  /// Number of owned items.
+  int get ownedCount => items.where((i) => ownedItemIds.contains(i.id)).length;
+
+  /// Number of items in the collection.
+  int get totalCount => items.length;
+
+  /// Whether every item is owned.
+  bool get isComplete => ownedCount == totalCount && totalCount > 0;
+
+  /// 0..1 completion.
+  double get fraction => totalCount == 0 ? 0 : ownedCount / totalCount;
+}
