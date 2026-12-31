@@ -6,8 +6,10 @@ resolution: workspace
 environment:
   sdk: ^3.13.0
 dependencies:
-  playful_core: any
-  playful_storage_sqlite: any
+  playful_core:
+    path: ../playful_core
+  playful_storage_sqlite:
+    path: ../playful_storage_sqlite
 dev_dependencies:
   lints: ^6.0.0
   test: ^1.25.0

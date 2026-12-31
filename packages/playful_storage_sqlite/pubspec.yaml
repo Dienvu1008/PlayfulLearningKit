@@ -6,7 +6,8 @@ resolution: workspace
 environment:
   sdk: ^3.13.0
 dependencies:
-  playful_core: any
+  playful_core:
+    path: ../playful_core
   sqlite3: ^3.9.5
 dev_dependencies:
   crypto: ^3.0.8

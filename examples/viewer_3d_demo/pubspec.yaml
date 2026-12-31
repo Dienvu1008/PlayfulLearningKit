@@ -9,10 +9,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  playful_flutter: any
-  playful_kit: any
-  playful_render_3d: any
-  playful_demo_pack: any
+  playful_flutter:
+    path: ../../packages/playful_flutter
+  playful_kit:
+    path: ../../packages/playful_kit
+  playful_render_3d:
+    path: ../../packages/playful_render_3d
+  playful_demo_pack:
+    path: ../../content/demo_pack
   path_provider: ^2.1.7
 dev_dependencies:
   flutter_test:

@@ -9,7 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  playful_kit: any
+  playful_kit:
+    path: ../playful_kit
   flutter_svg: ^2.6.0
   path: ^1.9.1
   path_provider: ^2.1.7
