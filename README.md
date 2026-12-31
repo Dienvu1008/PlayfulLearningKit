@@ -34,7 +34,20 @@ dart analyze
 dart test packages/playful_core
 ```
 
-Package-specific instructions are in each package README.
+Run package tests from inside each package directory (native build hooks only run there):
+
+```powershell
+foreach ($p in 'playful_core','playful_storage_sqlite','playful_kit') { Push-Location packages/$p; dart test; Pop-Location }
+Push-Location packages/playful_flutter; flutter test; Pop-Location
+```n
+## Run the Learning Demo
+
+```powershell
+cd examples/learning_app
+flutter run -d windows            # or an Android device
+flutter test integration_test -d windows
+```n
+See [docs/INTEGRATION.md](docs/INTEGRATION.md) and [docs/EVENT_CONTRACT.md](docs/EVENT_CONTRACT.md).
 
 ## Documents
 

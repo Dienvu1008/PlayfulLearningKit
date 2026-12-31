@@ -5,19 +5,19 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Area | Status | Evidence |
 |------|--------|----------|
 | Architecture docs, ADRs, risk register | Designed | `ARCHITECTURE.md`, `DECISIONS.md` |
-| Event contract v1, validation, hashing | Unit tested | `playful_core/test/basics_test.dart` |
-| Activity scoring | Unit tested | same |
-| XP ledger, levels | Unit tested | `processor_test.dart`, `basics_test.dart` |
-| Achievements (counter based) | Unit tested | `processor_test.dart` |
-| Reward rules, grant keys, idempotency | Unit tested | `processor_test.dart` |
-| Item catalog, inventory, collections (core logic) | Unit tested | `processor_test.dart` |
-| In-memory repository with rollback | Unit tested | `processor_test.dart` |
-| SQLite repository | Not started | |
-| SDK facade `playful_kit` | Not started | |
-| Flutter widgets, gallery | Not started | |
-| Content tooling and CI | Not started | |
-| Characters, rooms | Not started | |
-| 3D rendering | Not started | |
-| Second consumer app | Not started | |
+| Event contract v1, validation, idempotency | Unit tested | `playful_core/test`, `docs/EVENT_CONTRACT.md` |
+| Activity scoring, XP ledger, levels | Unit tested | `playful_core/test` |
+| Achievements (counter based), reward rules, grant keys | Unit tested | `playful_core/test/processor_test.dart` |
+| Item catalog, inventory, collections (logic) | Unit tested | `processor_test.dart`, `playful_kit/test` |
+| In-memory and SQLite repositories | Unit tested, Windows platform verified | shared contract suite, restart test |
+| SDK facade `playful_kit` | Integration tested (Dart VM, real SQLite file, restart) | `playful_kit/test/vertical_slice_test.dart` |
+| Flutter widgets: LevelBar, RewardListener, Gallery, item detail | Widget tested | `playful_flutter/test` (6 tests) |
+| Learning Demo app, first vertical slice | Integration tested on Windows desktop (real SQLite, app restart) | `examples/learning_app/integration_test` |
+| Android | Build verified (debug APK, `libsqlite3.so` for 3 ABIs). Not run on a device or emulator: none available | |
+| Content tooling (validator CLI) | Not started | Phase 03 |
+| Characters, customization | Not started | Phase 04 |
+| Rooms and layouts | Not started | Phase 05 |
+| 3D rendering | Not started | Phase 06 |
+| Second consumer app (Math Demo) | Not started | Phase 07 |
 
 License: pending owner decision.

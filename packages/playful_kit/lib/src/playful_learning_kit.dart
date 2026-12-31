@@ -214,6 +214,11 @@ class EventApi {
   }
 
   /// Convenience for an event from this app's own id.
+  ///
+  /// When [occurredAt] is omitted the current time is used, so a retry of the
+  /// same [eventId] would carry a different timestamp and be rejected as a
+  /// conflict. Retry-safe callers must pass a fixed [occurredAt] (store it with
+  /// the pending event) or submit a saved [PlayfulEvent] through [submit].
   Future<EventResult> report({
     required String eventId,
     required String eventType,

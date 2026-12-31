@@ -1,0 +1,16 @@
+name: playful_demo_pack
+description: Original demonstration content pack (space stickers) for PlayfulLearningKit.
+version: 1.0.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  assets:
+    - catalog.json
+    - gamification.json
+    - assets/stickers/

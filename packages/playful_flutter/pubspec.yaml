@@ -1,0 +1,19 @@
+name: playful_flutter
+description: Flutter widgets, asset resolution and renderer abstraction for PlayfulLearningKit.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  playful_kit: any
+  flutter_svg: ^2.6.0
+  path: ^1.9.1
+  path_provider: ^2.1.7
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0

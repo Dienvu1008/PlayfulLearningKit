@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - windows/**
+include: package:lints/recommended.yaml
+

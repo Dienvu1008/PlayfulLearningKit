@@ -6,3 +6,6 @@ workspace:
   - packages/playful_core
   - packages/playful_storage_sqlite
   - packages/playful_kit
+  - packages/playful_flutter
+  - content/demo_pack
+  - examples/learning_app

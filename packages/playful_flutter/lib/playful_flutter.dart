@@ -1,0 +1,9 @@
+/// Flutter widgets for PlayfulLearningKit.
+library;
+
+export 'src/asset_resolver.dart';
+export 'src/bootstrap.dart';
+export 'src/gallery.dart' show GalleryPage, ItemDetailPage;
+export 'src/renderer.dart';
+export 'src/scope.dart';
+export 'src/widgets.dart';
