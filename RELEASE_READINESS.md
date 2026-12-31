@@ -12,7 +12,7 @@
 
 | Criterion | Status |
 |-----------|--------|
-| Critical tests pass | Yes. 205 automated tests, all passing (see TEST_REPORT.md). |
+| Critical tests pass | Yes at 9da1861: 205 unit and widget tests plus 2 Windows integration tests (see TEST_REPORT.md). |
 | Android build succeeds | Yes, debug APKs for all three apps, locally and in CI. Release APK of the Learning Demo is 20.2 MB (x64). |
 | Windows build succeeds | Yes. Native integration tests pass for the Learning Demo and the 3D viewer. |
 | Core works offline | Yes. No network code exists in the kit. |

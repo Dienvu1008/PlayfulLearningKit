@@ -37,7 +37,7 @@ Consistency model for future sync: every record has a globally stable key (event
 | SDK | `PlayfulLearningKit.apiVersion` = 1 | Changes only on breaking API changes. Everything exported from `package:playful_kit/playful_kit.dart` is public. |
 | Event wire format | `schema_version` 1 | Only optional fields are added within a version. A hash of a fixed event is pinned by a test (`ecosystem_test.dart`) so idempotency survives releases. |
 | Content pack | manifest `schema_version` 1, `min_kit_api` | A pack that needs a newer API is refused with a clear message. |
-| Database | `PRAGMA user_version` | Migrations are append-only scripts, each run in a transaction. A failing migration rolls back. A database from a newer build is refused untouched. Tested with a real v1 to v2 upgrade. |
+| Database | `PRAGMA user_version` | Migrations are append-only scripts, each run in a transaction. A failing migration rolls back. A database from a newer build is refused untouched. Real production migration history: see `docs/DATABASE.md`. |
 | Snapshot | `schema_version` 1 | Unknown versions are refused. |
 
 ## Privacy and parental controls

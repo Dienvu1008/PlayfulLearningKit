@@ -244,6 +244,31 @@ void runRepositoryContract(
       );
     });
 
+    test('concurrent transactions are serialized (no lost updates)', () async {
+      await Future.wait([
+        for (var i = 0; i < 20; i++)
+          repo.transaction(() async {
+            final c = (await repo.getCounters('q'))['n'] ?? 0;
+            await Future<void>.delayed(Duration.zero);
+            await repo.setCounter('q', 'n', c + 1);
+          }),
+      ]);
+      expect((await repo.getCounters('q'))['n'], 20);
+    });
+
+    test('a rollback never undoes another transaction', () async {
+      final failing = repo
+          .transaction(() async {
+            await Future<void>.delayed(const Duration(milliseconds: 10));
+            await repo.setCounter('p', 'a', 1);
+            throw StateError('rollback');
+          })
+          .then((_) {}, onError: (_) {});
+      final ok = repo.transaction(() => repo.setCounter('p', 'b', 1));
+      await Future.wait([failing, ok]);
+      expect(await repo.getCounters('p'), {'b': 1});
+    });
+
     test('nested transaction calls join the outer one', () async {
       await expectLater(
         repo.transaction(() async {

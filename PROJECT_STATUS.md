@@ -23,6 +23,6 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Second consumer app (Math Demo), shared kit, source preserved, origin ownership | Widget tested (2), kit integration tested with a shared SQLite file | `examples/math_app/test`, `ecosystem_test.dart` |
 | Backup, restore, sync interface (`ProfileSnapshot`, `SyncTransport`) | Integration tested (round trip, conflict refusal, transport double). No real transport shipped | `ecosystem_test.dart` |
 | Wire and API compatibility guards (golden event hash, API surface test) | Unit tested | `ecosystem_test.dart` |
-| Database migrations (v1 to v2, rollback on failure, newer DB refused) | Unit tested on Windows | `migration_test.dart` |
+| Migration runner (rollback on failure, newer DB refused) | Unit tested with a **synthetic** test migration. The production schema was version 1 only until Phase 09 | `migration_test.dart` |
 
 License: pending owner decision.

@@ -49,7 +49,7 @@ Any exception rolls back the whole transaction. The event is then not recorded a
 
 ## Persistence and consistency
 
-Repository interface in `playful_core`. SQLite implementation uses WAL, foreign keys, `user_version` migrations. Consistency model: single writer per database file, serializable per-event transactions. Future sync (not implemented) appends to the same event and grant logs, which are keyed by globally unique ids, so merges are set unions. Ownership boundary: a profile belongs to one local store; `sourceApp` is recorded on every event but does not partition inventory, so multiple apps share one profile when they share a store.
+Repository interface in `playful_core`. SQLite implementation uses WAL, `user_version` migrations and, from schema 2, foreign keys from every profile-owned table to `profiles` with `ON DELETE CASCADE` (schema 1 had none). Consistency model: single writer per database file, serializable per-event transactions. Future sync (not implemented) appends to the same event and grant logs, which are keyed by globally unique ids, so merges are set unions. Ownership boundary: a profile belongs to one local store; `sourceApp` is recorded on every event but does not partition inventory, so multiple apps share one profile when they share a store.
 
 ## Content and assets
 

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'models.dart';
@@ -18,8 +19,23 @@ class InMemoryRepository implements PlayfulRepository {
   var _inventory = <String, InventoryEntry>{};
   var _docs = <String, String>{};
 
+  Future<void> _queue = Future.value();
+  static final _inTx = Object();
+
+  /// Transactions are serialized: one runs at a time, so a rollback can only
+  /// undo its own writes. Calls made from inside a running transaction join
+  /// it (same behavior as the SQLite repository).
   @override
-  Future<T> transaction<T>(Future<T> Function() action) async {
+  Future<T> transaction<T>(Future<T> Function() action) {
+    if (Zone.current[_inTx] == this) return action();
+    final run = _queue.then(
+      (_) => runZoned(() => _run(action), zoneValues: {_inTx: this}),
+    );
+    _queue = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<T> _run<T>(Future<T> Function() action) async {
     final snap = (
       Map.of(_profiles),
       Map.of(_events),

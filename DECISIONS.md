@@ -7,7 +7,7 @@ Each ADR is short. Status values: Accepted, Superseded, Proposed.
 Dart 3.13 supports native pub workspaces (`workspace:` in root `pubspec.yaml`, `resolution: workspace` in members). One `pub get` resolves everything. Melos adds a tool and its dependency tree for features (scripts, filtering) that plain shell scripts cover at this size. Revisit if CI affected-package filtering becomes costly.
 
 ## ADR 0002: SQLite via `sqlite3` package directly, not Drift
-**Status:** Accepted (verified by tests on Windows; Android verified in Phase 08).
+**Status:** Accepted (verified by tests on Windows; Android build verified, runtime status in PROJECT_STATUS.md).
 Candidates: `drift` 2.36 (code generation, typed queries), `sqlite3` 3.9.5 (thin binding, native library bundled through build hooks, MIT). The schema is small and partly document-shaped. Direct SQL keeps the persistence package pure Dart, makes transactions explicit, and avoids `build_runner`. Cost: hand-written SQL and mapping, mitigated by a repository contract test suite that runs against both the in-memory and SQLite implementations.
 
 ## ADR 0003: Pure Dart domain with async repository interface
