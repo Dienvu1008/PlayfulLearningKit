@@ -3,7 +3,7 @@
     "scoring":  {
                     "completion_points":  40,
                     "accuracy_points":  40,
-                    "effort_points":  10,
+                    "effort_points":  0,
                     "effort_min_attempts":  2,
                     "difficulty_points":  {
                                               "easy":  0,
@@ -27,7 +27,8 @@
     "xp_rules":  [
                      {
                          "id":  "participation",
-                         "xp":  10
+                         "xp":  10,
+                         "max_per_activity_per_day":  3
                      },
                      {
                          "id":  "completion",
@@ -50,7 +51,25 @@
                                                 "value":  true
                                             }
                                         ],
-                         "xp":  5
+                         "xp":  5,
+                         "max_per_activity_per_day":  1
+                     },
+                     {
+                         "id":  "persistence",
+                         "conditions":  [
+                                            {
+                                                "attr":  "completed",
+                                                "op":  "eq",
+                                                "value":  true
+                                            },
+                                            {
+                                                "attr":  "attempts",
+                                                "op":  "gte",
+                                                "value":  2
+                                            }
+                                        ],
+                         "xp":  3,
+                         "max_per_activity_per_day":  1
                      }
                  ],
     "reward_rules":  [

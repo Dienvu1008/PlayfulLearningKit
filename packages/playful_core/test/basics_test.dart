@@ -68,8 +68,24 @@ void main() {
   group('scoring', () {
     const engine = ScoringEngine(ScoringConfig());
 
-    test('combines completion, accuracy, difficulty and effort', () {
+    test('default score ignores attempts (no effort part)', () {
       final s = engine.score(
+        event(
+          'e',
+          attributes: {
+            'completed': true,
+            'accuracy': 0.5,
+            'difficulty': 'hard',
+            'attempts': 3,
+          },
+        ),
+      );
+      expect(s.parts, {'completion': 40, 'accuracy': 20, 'difficulty': 10});
+      expect(s.value, 70);
+    });
+
+    test('an explicitly configured effort bonus still works', () {
+      final s = const ScoringEngine(ScoringConfig(effortPoints: 10)).score(
         event(
           'e',
           attributes: {

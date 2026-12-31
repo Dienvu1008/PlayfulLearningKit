@@ -125,6 +125,7 @@ class EventProcessor {
       'event_type': event.eventType,
       'source_app': event.sourceApp,
       'activity_id': event.activityId,
+      'activity_day': event.activityDay,
       'activity_score': score.value,
       'previous_best_score': prior?.bestScore,
       'improved': prior != null && score.value > prior.bestScore,
@@ -139,6 +140,14 @@ class EventProcessor {
         continue;
       }
       if (!Condition.allPass(rule.conditions, context)) continue;
+      final cap = rule.maxPerActivityPerDay;
+      if (cap != null &&
+          !run.takeSlot(
+            'cap.xp.${rule.id}.${event.activityId}.${event.activityDay}',
+            cap,
+          )) {
+        continue;
+      }
       final amount = rule.xp + (score.value * rule.scoreFactor).floor();
       if (amount <= 0) continue;
       breakdown[rule.id] = amount;
@@ -274,6 +283,14 @@ class _Run {
 
   void _inc(String key) => _set(key, (counters[key] ?? 0) + 1);
 
+  /// Counts one use of a capped rule. Returns false when [max] is reached.
+  bool takeSlot(String key, int max) {
+    final used = counters[key] ?? 0;
+    if (used >= max) return false;
+    _set(key, used + 1);
+    return true;
+  }
+
   bool _firstSeen(String marker) {
     final k = 'seen.$marker';
     if (counters.containsKey(k)) return false;
@@ -291,11 +308,7 @@ class _Run {
     if (isNewActivity) _inc(Metrics.activitiesDistinct);
     if (_firstSeen('type.${event.eventType}')) _inc(Metrics.eventTypesDistinct);
     if (_firstSeen('app.${event.sourceApp}')) _inc(Metrics.sourceAppsDistinct);
-    final d = event.occurredAt;
-    final day =
-        '${d.year.toString().padLeft(4, '0')}-'
-        '${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-    if (_firstSeen('day.$day')) _inc(Metrics.daysActive);
+    if (_firstSeen('day.${event.activityDay}')) _inc(Metrics.daysActive);
   }
 
   Future<void> addXp(int amount, String source) async {

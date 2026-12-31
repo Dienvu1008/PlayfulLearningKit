@@ -117,6 +117,33 @@ class PlayfulEvent {
     'attributes': attributes,
   };
 
+  /// `YYYY-MM-DD` of [time] in the device's local time zone. Pass the result
+  /// as `local_date` (or `report(localDate: ...)`) so days are counted the way
+  /// the child lives them.
+  static String localDateOf(DateTime time) {
+    final d = time.toLocal();
+    return '${d.year.toString().padLeft(4, '0')}-'
+        '${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}';
+  }
+
+  /// Calendar day of the activity, `YYYY-MM-DD`, used for active-day counts
+  /// and daily XP caps.
+  ///
+  /// Apps should send the child's local date as the `local_date` attribute,
+  /// because a UTC date splits a day in the wrong place for most time zones
+  /// (for example at 07:00 in Vietnam). Without it the UTC date is used.
+  String get activityDay {
+    final local = attributes['local_date'];
+    if (local is String && EventValidator.isValidLocalDate(local, occurredAt)) {
+      return local;
+    }
+    final d = occurredAt;
+    return '${d.year.toString().padLeft(4, '0')}-'
+        '${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}';
+  }
+
   /// Stable SHA-256 of the canonical JSON, used to detect id reuse.
   String get payloadHash =>
       sha256.convert(utf8.encode(canonicalJson(toJson()))).toString();
@@ -161,6 +188,21 @@ class EventValidator {
   static final typePattern = RegExp(r'^[a-z][a-z0-9_]{1,63}$');
 
   static final _idPattern = RegExp(r'^[A-Za-z0-9_.:\-]{1,128}$');
+
+  static final _datePattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+
+  /// Whether [value] is a real `YYYY-MM-DD` date at most one day away from the
+  /// UTC date of [occurredAt] (time zones span UTC-12 to UTC+14).
+  static bool isValidLocalDate(String value, DateTime occurredAt) {
+    if (!_datePattern.hasMatch(value)) return false;
+    final parsed = DateTime.tryParse('${value}T00:00:00Z');
+    if (parsed == null) return false;
+    final iso = parsed.toIso8601String().substring(0, 10);
+    if (iso != value) return false; // rejects 2026-02-30
+    final utc = occurredAt.toUtc();
+    final utcDay = DateTime.utc(utc.year, utc.month, utc.day);
+    return parsed.difference(utcDay).inDays.abs() <= 1;
+  }
 
   /// Returns all issues; an empty list means the event is valid.
   List<EventIssue> validate(PlayfulEvent e, {DateTime? now}) {
@@ -222,6 +264,16 @@ class EventValidator {
     final completed = a['completed'];
     if (completed != null && completed is! bool) {
       issues.add(const EventIssue('attributes.completed', 'must be boolean'));
+    }
+    final localDate = a['local_date'];
+    if (localDate != null &&
+        !(localDate is String && isValidLocalDate(localDate, e.occurredAt))) {
+      issues.add(
+        const EventIssue(
+          'attributes.local_date',
+          'must be YYYY-MM-DD and within one day of occurred_at',
+        ),
+      );
     }
     final difficulty = a['difficulty'];
     if (difficulty != null && difficulty is! String) {

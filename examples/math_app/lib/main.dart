@@ -115,6 +115,7 @@ class PracticePage extends StatelessWidget {
       accuracy: accuracy,
       difficulty: level.name,
       attempts: attempt,
+      localDate: PlayfulEvent.localDateOf(DateTime.now()),
     );
     _sessionCompleted++;
     if (_sessionCompleted % 3 == 0) {
@@ -124,6 +125,7 @@ class PracticePage extends StatelessWidget {
         profileId: scope.profileId,
         activityId: 'daily_goal',
         completed: true,
+        localDate: PlayfulEvent.localDateOf(DateTime.now()),
         extra: {'goal': 'three_exercises'},
       );
     }

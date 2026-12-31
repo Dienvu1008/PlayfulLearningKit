@@ -305,6 +305,7 @@ class EventApi {
     double? accuracy,
     String? difficulty,
     int? attempts,
+    String? localDate,
     Map<String, Object?> extra = const {},
   }) => submit(
     PlayfulEvent(
@@ -320,6 +321,7 @@ class EventApi {
         'accuracy': ?accuracy,
         'difficulty': ?difficulty,
         'attempts': ?attempts,
+        'local_date': ?localDate,
       },
     ),
   );
