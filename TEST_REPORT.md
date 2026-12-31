@@ -85,3 +85,46 @@ Total automated tests: 184 (183 unit/widget, plus 3 integration tests run on Win
 | playful_render_3d | 5 passed |
 | learning_app / math_app / viewer_3d_demo widget tests | 1 / 2 / 1 passed |
 | flutter analyze | no issues |
+
+## Phase 09 (0.2.0), recounted by running every suite
+
+Earlier milestone totals in this file were per-milestone snapshots, not running totals. This section replaces them as the current figure.
+
+### Unit and widget tests (CI run 52963732179, commit 360bf64; identical locally)
+
+| Suite | Tests |
+|-------|-------|
+| packages/playful_core | 102 |
+| packages/playful_storage_sqlite | 36 |
+| packages/playful_kit | 44 |
+| tools/content_tool | 34 |
+| packages/playful_flutter | 29 |
+| packages/playful_render_3d | 5 |
+| examples/learning_app | 2 |
+| examples/math_app | 3 |
+| examples/viewer_3d_demo | 1 |
+| **Total** | **256**, all passing on Ubuntu and Windows |
+
+### Integration tests on real platforms
+
+| Test | Windows (local) | Windows (CI) | Android 14 emulator (local, isolated AVD `plk_phase09`) | Android emulator (CI) |
+|------|-----------------|--------------|------------------------|-----------------------|
+| learning_app `persistence_test` (1) | pass | pass | n/a | n/a |
+| learning_app `android_runtime_test` write + verify, process killed between (2) | n/a | n/a | pass (normal and 480x854 screens) | pass |
+| viewer_3d_demo `fallback_test` (5) | pass | pass | pass | pass |
+| viewer_3d_demo `viewer_test` (1, GPU) | pass (11 fps debug, 106 colors) | pass, informational (13 fps, 73 colors, software adapter) | not run (asserts a Windows screenshot) | not run |
+
+Android runtime evidence: the restored state equals the written state (XP 808, level 7, 19 items, 42 events, hat equipped, bed at 0.3/0.85). `integrity_check` = ok, 0 foreign key violations, `user_version` 2, WAL. The same XP (808) came out on CI, which confirms deterministic scoring across machines.
+
+### Mutation checks (tests fail when the fix is reverted)
+
+| Test | Reverted to | Result |
+|------|-------------|--------|
+| `scoring_audit_test` | 9da1861 demo rules | 4 failures |
+| `navigation_test` | duplicate Room tab | fails with "duplicate tab: [Learn, Gallery, Friends, Room, Room]" |
+| `fallback_test` (Windows) | previous `viewer.dart` | 3 failures |
+| Repository contract (in-memory) | unserialized transactions | probe showed lost updates (1 of 20) and a rollback wiping another transaction |
+
+### Not tested
+
+Physical Android devices, iOS, macOS, Linux, Web, screen readers, long memory soak.
