@@ -53,6 +53,37 @@ Future<int> _dismissCelebrations(WidgetTester t) async {
   return n;
 }
 
+/// Checks the gallery without assuming screen size: the always-visible
+/// "N of M found" header must match the inventory, and the first sticker is
+/// scrolled into view.
+Future<void> _checkGallery(WidgetTester t, PlayfulLearningKit kit) async {
+  await t.tap(find.text('Gallery'));
+  await _pumpFor(t, const Duration(seconds: 1));
+  final shown = kit.catalog.items
+      .where((i) => i.category == 'sticker' || i.category == 'badge')
+      .length;
+  final owned = (await kit.inventory.list('local_kid'))
+      .where(
+        (i) =>
+            i.definition.category == 'sticker' ||
+            i.definition.category == 'badge',
+      )
+      .length;
+  await _waitFor(t, find.text('$owned of $shown found'));
+  await t.scrollUntilVisible(
+    find.text('Happy Star'),
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(GridView),
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  expect(find.text('Happy Star'), findsOneWidget);
+  _log('gallery', '$owned of $shown found');
+}
+
 PlayfulLearningKit _kitOf(WidgetTester t) =>
     PlayfulScope.of(t.element(find.byType(HomeShell))).kit;
 
@@ -167,8 +198,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await _pumpFor(tester, const Duration(milliseconds: 500));
       _log('celebrations_shown', await _dismissCelebrations(tester));
-      await tester.tap(find.text('Gallery'));
-      await _waitFor(tester, find.text('Happy Star'));
+      await _checkGallery(tester, kit);
 
       final p = (await kit.progress.of('local_kid'))!;
       final inv = (await kit.inventory.list(
@@ -236,8 +266,7 @@ void main() {
       expect(jsonEncode(actual), jsonEncode(expected));
 
       // UI shows the restored state.
-      await tester.tap(find.text('Gallery'));
-      await _waitFor(tester, find.text('Happy Star'));
+      await _checkGallery(tester, kit);
       await tester.tap(find.text('Friends'));
       await _waitFor(
         tester,
