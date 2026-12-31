@@ -4,7 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:playful_flutter/playful_flutter.dart';
 import 'package:playful_render_3d/playful_render_3d.dart';
 
-void main() => runApp(const ViewerDemoApp());
+import 'bench.dart';
+
+/// --dart-define=PLK_BENCH=true runs the release benchmark (lib/bench.dart).
+void main() => runApp(
+  const bool.fromEnvironment('PLK_BENCH')
+      ? const BenchApp()
+      : const ViewerDemoApp(),
+);
 
 /// Demonstrates [ModelViewer3D], [Renderer3D] and the 2D fallback.
 class ViewerDemoApp extends StatelessWidget {

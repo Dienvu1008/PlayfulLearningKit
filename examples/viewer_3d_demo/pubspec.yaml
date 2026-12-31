@@ -13,6 +13,7 @@ dependencies:
   playful_kit: any
   playful_render_3d: any
   playful_demo_pack: any
+  path_provider: ^2.1.7
 dev_dependencies:
   flutter_test:
     sdk: flutter

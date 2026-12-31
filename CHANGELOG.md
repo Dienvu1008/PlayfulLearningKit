@@ -13,6 +13,8 @@ All packages in this repository share one version.
 - Changed: default ScoringConfig.effortPoints is 0 (was 10); retries no longer score higher than first-try success. Demo rules reward persistence with a capped XP rule.
 - New: XpRule.maxPerActivityPerDay (max_per_activity_per_day) to stop XP farming by repetition.
 - New: local_date event attribute, PlayfulEvent.activityDay, PlayfulEvent.localDateOf, eport(localDate:). Active days follow the child's calendar day.
+- Fixed: a 3D viewer that fell back to 2D, or was removed while loading, kept a GL context and ticker alive.
+- Fixed: Learning Demo showed the Room tab twice; tapping the second one selected a page that did not exist.
 - Fixed: opening a database from a newer build no longer changes its journal mode before refusing it.
 
 Upgrading from 0.1.0: add a guardian if you use backup, and open your database once with 0.2.0 (it migrates in place). Content packs with `min_kit_api: 1` still load.

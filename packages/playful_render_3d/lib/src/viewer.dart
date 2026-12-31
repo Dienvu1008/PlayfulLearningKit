@@ -182,7 +182,19 @@ class _ModelViewer3DState extends State<ModelViewer3D> {
         antialias: true,
         enableShadowMap: false,
       ),
+      // Called right after three_js starts its ticker. three_js 0.3 starts it
+      // even when the viewer was disposed or setup failed meanwhile, so stop
+      // it here.
       onSetupComplete: () {
+        if (_disposed) {
+          _three.ticker?.dispose();
+          _three.ticker = null;
+          return;
+        }
+        if (_error != null) {
+          _releaseGpu();
+          return;
+        }
         if (mounted) setState(() {});
       },
       setup: _setup,
@@ -190,6 +202,11 @@ class _ModelViewer3DState extends State<ModelViewer3D> {
   }
 
   Future<void> _setup() async {
+    // Scene and camera first: three_js disposes them unconditionally, so they
+    // must exist even if loading fails below.
+    final t = _three;
+    t.scene = three.Scene();
+    t.camera = three.PerspectiveCamera(40, t.width / t.height, 0.05, 200);
     try {
       final bytes = await widget.loadBytes();
       if (bytes.length > widget.maxBytes) {
@@ -198,9 +215,6 @@ class _ModelViewer3DState extends State<ModelViewer3D> {
         );
       }
       if (_disposed) return;
-      final t = _three;
-      t.scene = three.Scene();
-      t.camera = three.PerspectiveCamera(40, t.width / t.height, 0.05, 200);
       t.scene.add(three.AmbientLight(0xffffff, 0.35));
       final key = three.DirectionalLight(0xffffff, 0.9)
         ..position.setValues(3, 6, 5);
@@ -316,13 +330,32 @@ class _ModelViewer3DState extends State<ModelViewer3D> {
     }
   }
 
+  var _gpuReleased = false;
+
+  /// Frees the model, the GL context and the ticker. Idempotent. Used on
+  /// failure (so a fallback does not keep a GPU view alive) and on dispose.
+  void _releaseGpu() {
+    if (_gpuReleased) return;
+    _gpuReleased = true;
+    try {
+      _releaseModel();
+    } finally {
+      _three.dispose();
+      _three.ticker?.dispose();
+      _three.ticker = null;
+      three.loading.clear();
+    }
+  }
+
+  /// Whether the GPU resources have been released (for tests).
+  @visibleForTesting
+  bool get gpuReleased => _gpuReleased;
+
   @override
   void dispose() {
     _disposed = true;
     try {
-      _releaseModel();
-      _three.dispose();
-      three.loading.clear();
+      _releaseGpu();
     } finally {
       ViewerTracker._disposed++;
       if (_ownsController) _controller.dispose();
