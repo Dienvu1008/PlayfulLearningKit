@@ -42,6 +42,8 @@ jobs:
         run: |
           (cd packages/playful_flutter && flutter test)
           (cd examples/learning_app && flutter test)
+          (cd packages/playful_render_3d && flutter test)
+          (cd examples/viewer_3d_demo && flutter test)
   windows-app:
     name: Windows build and integration test
     runs-on: windows-latest
@@ -56,6 +58,9 @@ jobs:
       - run: flutter pub get
       - run: flutter test integration_test -d windows
         working-directory: examples/learning_app
+      - name: Build 3D viewer demo (Windows)
+        run: flutter build windows --debug
+        working-directory: examples/viewer_3d_demo
   android-app:
     name: Android debug build
     runs-on: ubuntu-latest
@@ -74,3 +79,6 @@ jobs:
       - run: flutter pub get
       - run: flutter build apk --debug
         working-directory: examples/learning_app
+      - name: Build 3D viewer demo (Android)
+        run: flutter build apk --debug
+        working-directory: examples/viewer_3d_demo

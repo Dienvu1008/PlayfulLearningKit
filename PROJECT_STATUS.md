@@ -18,7 +18,8 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Thumbnail generation, asset caching beyond Flutter defaults | Not done | thumbnails are the vector assets themselves |
 | Characters, wardrobe, compatibility rules, animations (presets, fallback), persistence | Unit tested (20 engine tests), SDK tested with SQLite restart, widget tested (9), rendering checked with real SVGs | `character_engine_test.dart`, `vertical_slice_test.dart`, `characters_ui_test.dart`, `visual_render_test.dart` |
 | Rooms: catalog, placement rules with snapping, normalized layouts, persistence, drag/tap/nudge UI, interactions | Unit tested (24 engine tests), SDK tested with SQLite restart, widget tested (6), Windows integration tested (restore after restart) | `room_engine_test.dart`, `room_ui_test.dart`, `integration_test/persistence_test.dart` |
-| 3D rendering | Not started | Phase 06 |
+| GLB inspection and budgets (validator, `inspect` command) | Unit tested (12 tests) | `tools/content_tool/test/glb_test.dart` |
+| 3D viewer (three_js): load, orbit, clips, stats, fallback, disposal | Windows: platform verified by native integration test with captured screenshot. Android: builds, **not run** (no device). Release-mode and device performance: **not measured** | `examples/viewer_3d_demo/integration_test`, `docs/RENDERING.md` |
 | Second consumer app (Math Demo) | Not started | Phase 07 |
 
 License: pending owner decision.

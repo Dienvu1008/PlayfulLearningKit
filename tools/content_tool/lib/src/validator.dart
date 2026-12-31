@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:playful_core/playful_core.dart';
 
+import 'glb.dart';
 import 'probe.dart';
 
 /// Severity of a [Diagnostic].
@@ -295,6 +296,44 @@ class PackValidator {
             '${info.width}x${info.height} exceeds $max pixels on a side',
             loc,
           );
+        }
+      }
+      if (info.problems.isEmpty && (a.format == 'glb' || a.format == 'gltf')) {
+        final r = a.format == 'glb'
+            ? GlbInspector.inspectGlb(bytes)
+            : GlbInspector.inspectGltf(
+                utf8.decode(bytes, allowMalformed: true),
+              );
+        for (final prob in r.problems) {
+          err('asset.model_invalid', prob, loc);
+        }
+        if (r.triangles > manifest.budgets.glbTriangles) {
+          err(
+            'asset.model_triangles',
+            '${r.triangles} triangles exceed the budget of ${manifest.budgets.glbTriangles}',
+            loc,
+          );
+        }
+        for (final side in r.textures) {
+          if (side > manifest.budgets.glbTexturePixels) {
+            err(
+              'asset.model_texture',
+              'a ${side}px texture exceeds the budget of ${manifest.budgets.glbTexturePixels}px',
+              loc,
+            );
+          }
+        }
+        for (final uri in r.externalUris) {
+          final ref = File(
+            p.join(p.dirname(file.path), Uri.decodeComponent(uri)),
+          );
+          if (!ref.existsSync()) {
+            err(
+              'asset.model_missing_resource',
+              'refers to missing file "$uri"',
+              loc,
+            );
+          }
         }
       }
       final prov = a.provenance;

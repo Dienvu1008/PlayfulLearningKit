@@ -26,6 +26,15 @@ Achievements and reward rules use conditions over event attributes and named pro
 **Status:** Accepted.
 XP values are validated non-negative at config load. No random reward API exists. Rarity is a label with no effect on grant logic. Streak-style achievements count cumulative distinct days and never reset.
 
-## ADR 0007: 3D renderer selection deferred to Phase 06
-**Status:** Proposed.
-Candidates: `flutter_scene` (Flutter GPU, requires Impeller), `three_js`, `flutter_3d_controller` and `model_viewer_plus` (WebView based). Selected only after a platform test on Android and Windows. Domain model stays renderer-independent.
+## ADR 0007: three_js for the optional 3D viewer
+**Status:** Accepted (Windows platform verified, Android build verified only).
+Evaluated (pub.dev data and docs, December 2026):
+
+| Candidate | Finding |
+|-----------|---------|
+| `flutter_scene` 0.25 | Most capable, but needs Flutter 3.47.6 or newer and Flutter GPU switched on in the platform runners. This machine has 3.47.2 and shares its SDK with other projects, so it was not upgraded. Revisit when the SDK pin moves. |
+| `flutter_3d_controller` 3.0 | WebView based (model-viewer). Windows support is labelled beta and needs extra tooling (NuGet, WebView2). |
+| `model_viewer_plus`, `o3d`, `babylonjs_viewer` | WebView plugins without Windows support. |
+| `three_js` 0.3.1 (MIT) | Pure Dart plus ANGLE. Documents Windows (Direct3D 11) and Android. GLB loader, animation mixer, orbit controls. Works with Flutter 3.47.2. |
+
+Chosen: `three_js`. Test evidence: a native Windows integration test loads the GLB, plays clips, measures frames, captures the window, falls back for a broken model and checks disposal. Android: debug APK builds (needs CMake 3.31.4 in the SDK and `kotlin.incremental=false` when pub cache and project are on different drives). Known upstream issues listed by the package: tone mapping on Windows, morph targets on some Android devices. The viewer is a separate package so apps that do not need 3D do not pull ANGLE.

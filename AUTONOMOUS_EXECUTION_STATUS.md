@@ -8,7 +8,8 @@
 | 03 Content and asset tooling | Complete |
 | 04 Characters and customization | Complete |
 | 05 Gallery and world (rooms) | Complete (one room) |
-| 06 3D rendering | Next |
-| 07 to 08 | Not started |
+| 06 3D content and rendering | Complete for Windows. Android build only |
+| 07 Multi-app ecosystem | Next |
+| 08 Hardening | Not started |
 
 Environment: Flutter 3.47.2, Dart 3.13.2, Android SDK 36, Visual Studio 2026, Windows 11. No Android device or emulator available.

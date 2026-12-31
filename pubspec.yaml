@@ -7,6 +7,8 @@ workspace:
   - packages/playful_storage_sqlite
   - packages/playful_kit
   - packages/playful_flutter
+  - packages/playful_render_3d
   - content/demo_pack
   - tools/content_tool
   - examples/learning_app
+  - examples/viewer_3d_demo

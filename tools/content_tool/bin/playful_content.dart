@@ -10,6 +10,7 @@ Usage:
   dart run playful_content validate <pack_dir> [--strict]
   dart run playful_content sync <pack_dir>
   dart run playful_content preview <pack_dir> [--out <file.html>]
+  dart run playful_content inspect <model.glb>
 
 validate   Check manifest, catalog, rules, asset files and provenance.
            Exit code 1 on errors. With --strict, warnings also fail.
@@ -35,6 +36,16 @@ Future<int> main(List<String> args) async {
         '${report.warnings.length} warning(s) in ${dir.path}',
       );
       return report.isValid && !(strict && report.warnings.isNotEmpty) ? 0 : 1;
+    case 'inspect':
+      final bytes = File(args[1]).readAsBytesSync();
+      final report = args[1].toLowerCase().endsWith('.gltf')
+          ? GlbInspector.inspectGltf(String.fromCharCodes(bytes))
+          : GlbInspector.inspectGlb(bytes);
+      stdout.writeln(report.summary());
+      for (final p in report.problems) {
+        stdout.writeln('ERROR $p');
+      }
+      return report.problems.isEmpty ? 0 : 1;
     case 'sync':
       final r = syncAssetMetadata(dir);
       stdout.writeln(

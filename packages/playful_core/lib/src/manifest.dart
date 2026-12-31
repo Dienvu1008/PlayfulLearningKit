@@ -8,6 +8,8 @@ class AssetBudgets {
     this.rasterBytes = 512 * 1024,
     this.glbBytes = 5 * 1024 * 1024,
     this.maxRasterPixels = 2048,
+    this.glbTriangles = 20000,
+    this.glbTexturePixels = 1024,
   });
 
   /// Parses budgets; absent keys keep defaults.
@@ -16,6 +18,8 @@ class AssetBudgets {
     rasterBytes: r.optInt('raster_bytes', 512 * 1024),
     glbBytes: r.optInt('glb_bytes', 5 * 1024 * 1024),
     maxRasterPixels: r.optInt('max_raster_pixels', 2048),
+    glbTriangles: r.optInt('glb_triangles', 20000),
+    glbTexturePixels: r.optInt('glb_texture_pixels', 1024),
   );
 
   /// Maximum SVG file size.
@@ -30,6 +34,12 @@ class AssetBudgets {
   /// Maximum width or height of raster images.
   final int maxRasterPixels;
 
+  /// Maximum triangles in a 3D model's default scene.
+  final int glbTriangles;
+
+  /// Maximum side length of a texture inside a 3D model.
+  final int glbTexturePixels;
+
   /// Limit for a given asset [format].
   int limitFor(String format) => switch (format) {
     'svg' => svgBytes,
@@ -43,6 +53,8 @@ class AssetBudgets {
     'raster_bytes': rasterBytes,
     'glb_bytes': glbBytes,
     'max_raster_pixels': maxRasterPixels,
+    'glb_triangles': glbTriangles,
+    'glb_texture_pixels': glbTexturePixels,
   };
 }
 

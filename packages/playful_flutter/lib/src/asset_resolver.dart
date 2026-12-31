@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:path/path.dart' as p;
 import 'package:playful_kit/playful_kit.dart';
@@ -23,6 +24,11 @@ abstract class AssetResolver {
     BoxFit fit = BoxFit.contain,
     String? semanticLabel,
   });
+
+  /// Reads the raw file of [asset], for renderers that need bytes (3D models).
+  /// Resolvers that cannot provide bytes throw [UnsupportedError].
+  Future<Uint8List> loadBytes(AssetRef asset) =>
+      throw UnsupportedError('This resolver cannot load raw bytes');
 }
 
 /// Neutral placeholder shown when an asset cannot be displayed.
@@ -59,6 +65,12 @@ class BundleAssetResolver extends AssetResolver {
 
   /// Flutter package that declares the assets.
   final String package;
+
+  @override
+  Future<Uint8List> loadBytes(AssetRef asset) async {
+    final data = await rootBundle.load('packages/$package/${asset.path}');
+    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  }
 
   @override
   Widget image(
@@ -101,6 +113,15 @@ class FileAssetResolver extends AssetResolver {
 
   /// Pack directory.
   final String root;
+
+  @override
+  Future<Uint8List> loadBytes(AssetRef asset) {
+    final full = p.normalize(p.join(root, asset.path));
+    if (!p.isWithin(root, full)) {
+      throw ArgumentError.value(asset.path, 'path', 'escapes the pack folder');
+    }
+    return File(full).readAsBytes();
+  }
 
   @override
   Widget image(

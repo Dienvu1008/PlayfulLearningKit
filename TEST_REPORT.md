@@ -58,3 +58,17 @@ Total: 134 automated tests. Windows integration test not re-run locally this mil
 | examples/learning_app widget test | 1 passed |
 | Windows integration test (native app, real SQLite, restart restores room) | 1 passed |
 | flutter analyze | no issues |
+
+## Milestone 6: 3D (Phase 06)
+
+| Suite | Result |
+|-------|--------|
+| tools/content_tool | 34 passed (12 new GLB tests) |
+| playful_render_3d | 5 passed |
+| examples/viewer_3d_demo widget test | 1 passed |
+| examples/viewer_3d_demo integration test, Windows desktop | 1 passed. Loaded 108-triangle GLB, 2 clips, 38 frames in the measured window, about 12 fps (debug build), screenshot showed the shaded model, broken model fell back to 2D, viewer count returned to baseline |
+| Android debug APK of the 3D demo | built. Needs CMake 3.31.4 in the SDK and ``kotlin.incremental=false``. Not run on a device |
+| playful_core / sqlite / kit / flutter / learning_app | 92 / 15 / 7 / 29 / 1 passed |
+| flutter analyze | no issues |
+
+Total automated tests: 184 (183 unit/widget, plus 3 integration tests run on Windows across the learning and viewer apps are counted separately: learning persistence 1, viewer 1).
