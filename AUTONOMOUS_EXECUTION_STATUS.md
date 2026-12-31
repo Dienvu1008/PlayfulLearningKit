@@ -10,6 +10,6 @@
 | 05 Gallery and world (rooms) | Complete (one room) |
 | 06 3D content and rendering | Complete for Windows. Android build only |
 | 07 Multi-app ecosystem | Complete |
-| 08 Hardening and release preparation | In progress |
+| 08 Hardening and release preparation | Partially complete. Android runtime verification blocked (see RELEASE_READINESS.md) |
 
 Environment: Flutter 3.47.2, Dart 3.13.2, Android SDK 36, Visual Studio 2026, Windows 11. No Android device or emulator available.

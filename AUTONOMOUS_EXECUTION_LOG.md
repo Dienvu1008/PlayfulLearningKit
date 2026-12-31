@@ -52,3 +52,10 @@
 - Tests added: ecosystem_test (13), milestone_test (1), migration_test (5), math app (2). Golden payload hash verified independently with SHA-256.
 - Finding: separate apps on Android/iOS are sandboxed, so they do not share a store by default. Documented honestly with the supported options.
 - Not done: merging divergent snapshots, a real sync transport, guardian gate.
+
+## Milestone 8: hardening and release preparation (Phase 08)
+
+- Fixed CI: the 3D Android build needed CMake 3.31.4, now installed in the workflow. CI is green on all jobs (ubuntu and windows tests, Windows integration tests, Android builds).
+- Android runtime attempt: installed emulator and an API 34 image, created AVD `plk_test`. Debug APK installs failed when the Android system server died. A release APK installed successfully, but the launch did not complete. Then `vn.dienvu.vietnamese_learning` appeared installed and running on the same emulator, so another workflow is using it. Stopped testing there to avoid disturbing that work (rule G). The emulator was left running and nothing was removed.
+- Processes stopped: only this project's own stuck `flutter test` run, its Gradle wrapper, and Gradle and Kotlin daemons holding this project's lock files. IDE daemons and unrelated processes were left alone.
+- Added RELEASE_READINESS.md, docs/DEPENDENCIES.md and README run instructions.

@@ -13,7 +13,7 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | SDK facade `playful_kit` | Integration tested (Dart VM, real SQLite file, restart) | `playful_kit/test/vertical_slice_test.dart` |
 | Flutter widgets: LevelBar, RewardListener, Gallery, item detail | Widget tested | `playful_flutter/test` (6 tests) |
 | Learning Demo app, first vertical slice | Integration tested on Windows desktop (real SQLite, app restart) | `examples/learning_app/integration_test` |
-| Android | Build verified (debug APK, `libsqlite3.so` for 3 ABIs). Not run on a device or emulator: none available | |
+| Android | Build verified for all 3 apps (debug, plus a 20.2 MB x64 release APK of the Learning Demo). A release APK **installed successfully** on an Android 14 emulator. Running the app and integration tests was **not completed**: the emulator was unstable and in use by another project | CI `Android debug build` job |
 | Content packs: manifest, loader (bundle and folder), validator CLI, sync, HTML preview | Unit tested (22 tool tests, 6 loader tests). Validator runs in CI | 	ools/content_tool/test, playful_flutter/test/content_pack_test.dart |
 | Thumbnail generation, asset caching beyond Flutter defaults | Not done | thumbnails are the vector assets themselves |
 | Characters, wardrobe, compatibility rules, animations (presets, fallback), persistence | Unit tested (20 engine tests), SDK tested with SQLite restart, widget tested (9), rendering checked with real SVGs | `character_engine_test.dart`, `vertical_slice_test.dart`, `characters_ui_test.dart`, `visual_render_test.dart` |
