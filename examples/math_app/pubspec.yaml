@@ -9,9 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  playful_kit: any
-  playful_flutter: any
-  playful_demo_pack: any
+  playful_kit:
+    path: ../../packages/playful_kit
+  playful_flutter:
+    path: ../../packages/playful_flutter
+  playful_demo_pack:
+    path: ../../content/demo_pack
 dev_dependencies:
   flutter_test:
     sdk: flutter

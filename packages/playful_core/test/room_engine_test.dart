@@ -110,6 +110,16 @@ void main() {
 
   setUp(() async {
     repo = InMemoryRepository();
+    for (final id in ['p1', 'p2']) {
+      await repo.saveProfile(
+        Profile(
+          id: id,
+          displayName: id,
+          createdAt: fixedNow,
+          updatedAt: fixedNow,
+        ),
+      );
+    }
     engine = RoomEngine(
       repository: repo,
       catalog: catalog,

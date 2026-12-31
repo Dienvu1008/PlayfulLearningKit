@@ -155,6 +155,14 @@ void main() {
 
   test('concurrent transactions are serialized and isolated', () async {
     final repo = SqliteRepository.inMemory();
+    await repo.saveProfile(
+      Profile(
+        id: 'p',
+        displayName: 'P',
+        createdAt: DateTime.utc(2026),
+        updatedAt: DateTime.utc(2026),
+      ),
+    );
     final futures = [
       for (var i = 0; i < 20; i++)
         repo.transaction(() async {

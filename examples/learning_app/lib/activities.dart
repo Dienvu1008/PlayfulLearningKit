@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:playful_flutter/playful_flutter.dart';
+import 'package:playful_kit/playful_kit.dart';
 
 /// One multiple choice question of the demo spelling exercise.
 class Question {
@@ -53,6 +54,7 @@ class ActivitiesPage extends StatelessWidget {
       accuracy: accuracy,
       difficulty: difficulty,
       attempts: attempts,
+      localDate: PlayfulEvent.localDateOf(DateTime.now()),
     );
   }
 

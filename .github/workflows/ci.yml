@@ -8,19 +8,23 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+env:
+  FLUTTER_VERSION: 3.47.2
+
 jobs:
   test:
-    name: Format, analyze, test (${{ matrix.os }})
+    name: Format, analyze, unit and widget tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
@@ -31,8 +35,9 @@ jobs:
       - name: Dart package tests
         shell: bash
         run: |
+          set -e
           for p in packages/playful_core packages/playful_storage_sqlite packages/playful_kit tools/content_tool; do
-            (cd $p && dart test) || exit 1
+            echo "::group::$p"; (cd $p && dart test); echo "::endgroup::"
           done
       - name: Validate demo content pack
         working-directory: tools/content_tool
@@ -40,54 +45,94 @@ jobs:
       - name: Flutter widget tests
         shell: bash
         run: |
-          (cd packages/playful_flutter && flutter test)
-          (cd examples/learning_app && flutter test)
-          (cd examples/math_app && flutter test)
-          (cd packages/playful_render_3d && flutter test)
-          (cd examples/viewer_3d_demo && flutter test)
-  windows-app:
-    name: Windows build and integration test
+          set -e
+          for p in packages/playful_flutter packages/playful_render_3d examples/learning_app examples/math_app examples/viewer_3d_demo; do
+            echo "::group::$p"; (cd $p && flutter test); echo "::endgroup::"
+          done
+
+  windows-integration:
+    name: Windows integration tests and builds
     runs-on: windows-latest
     needs: test
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter test integration_test -d windows
+      - name: Learning Demo persistence (real SQLite file, restart)
+        run: flutter test integration_test/persistence_test.dart -d windows
         working-directory: examples/learning_app
-      - name: Build Math Demo (Windows)
+      - name: 2D fallback and 3D lifecycle (no GPU needed)
+        run: flutter test integration_test/fallback_test.dart -d windows
+        working-directory: examples/viewer_3d_demo
+      - name: Build Math Demo
         run: flutter build windows --debug
         working-directory: examples/math_app
-      - name: Build 3D viewer demo (Windows)
-        run: flutter build windows --debug
+
+  windows-3d-gpu:
+    # Hardware-dependent: hosted runners have no GPU, so ANGLE may run on a
+    # software adapter. The result is reported but does not gate merges.
+    # The gating 3D checks are in windows-integration (fallback_test).
+    name: 3D render test (hardware-dependent, informational)
+    runs-on: windows-latest
+    needs: test
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test integration_test/viewer_test.dart -d windows
         working-directory: examples/viewer_3d_demo
-  android-app:
-    name: Android debug build
+
+  android:
+    name: Android builds and emulator runtime test
     runs-on: ubuntu-latest
     needs: test
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.47.2
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build apk --debug
-        working-directory: examples/learning_app
       - name: Install CMake for flutter_angle
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;3.31.4" > /dev/null
-      - name: Build Math Demo (Android)
-        run: flutter build apk --debug
-        working-directory: examples/math_app
-      - name: Build 3D viewer demo (Android)
-        run: flutter build apk --debug
-        working-directory: examples/viewer_3d_demo
+      - name: Build all demo apps (debug)
+        run: |
+          set -e
+          for p in examples/learning_app examples/math_app examples/viewer_3d_demo; do
+            (cd $p && flutter build apk --debug)
+          done
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Two-process runtime test and 2D fallback on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot
+          script: |
+            cd examples/learning_app && flutter test integration_test/android_runtime_test.dart --no-uninstall --dart-define=PLK_PHASE=write
+            adb shell am force-stop com.playfullearningkit.learning_demo
+            cd examples/learning_app && flutter test integration_test/android_runtime_test.dart --dart-define=PLK_PHASE=verify
+            cd examples/viewer_3d_demo && flutter test integration_test/fallback_test.dart

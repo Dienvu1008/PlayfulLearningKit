@@ -2,14 +2,7 @@
 
 | Phase | State |
 |-------|-------|
-| 00 Investigation and architecture | Complete |
-| 01 Core and gamification | Complete (acceptance criteria met by tests listed in TEST_REPORT.md) |
-| 02 Collectibles and inventory | Complete for the 2D sticker vertical slice (Windows verified, Android build only) |
-| 03 Content and asset tooling | Complete |
-| 04 Characters and customization | Complete |
-| 05 Gallery and world (rooms) | Complete (one room) |
-| 06 3D content and rendering | Complete for Windows. Android build only |
-| 07 Multi-app ecosystem | Complete |
-| 08 Hardening and release preparation | Partially complete. Android runtime verification blocked (see RELEASE_READINESS.md) |
+| 00 to 08 | Complete (0.1.0) |
+| 09 Integration readiness | Complete (0.2.0). Blocked only on physical Android hardware |
 
-Environment: Flutter 3.47.2, Dart 3.13.2, Android SDK 36, Visual Studio 2026, Windows 11. No Android device or emulator available.
+Environment: Flutter 3.47.2, Dart 3.13.2, Windows 11 with an NVIDIA RTX 5060, Android SDK 36 with an emulator (API 34 x86_64 image, AVD `plk_phase09`). No physical Android device.

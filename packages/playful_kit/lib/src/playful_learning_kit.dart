@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:playful_core/playful_core.dart';
+import 'package:playful_core/storage_admin.dart';
 import 'package:playful_storage_sqlite/playful_storage_sqlite.dart';
 
+import 'guardian.dart';
 import 'views.dart';
 
 /// Everything needed to start the kit.
@@ -18,6 +20,7 @@ class PlayfulConfiguration {
     required this.gamification,
     ContentCatalog? catalog,
     this.clock,
+    this.guardian = const DenyAllGuardian(),
   }) : catalog = catalog ?? ContentCatalog.empty();
 
   /// Parses JSON text for the rules and the catalog.
@@ -27,7 +30,9 @@ class PlayfulConfiguration {
     required String gamificationJson,
     String? catalogJson,
     DateTime Function()? clock,
+    GuardianAuthorizer guardian = const DenyAllGuardian(),
   }) => PlayfulConfiguration(
+    guardian: guardian,
     appId: appId,
     repository: repository,
     gamification: GamificationConfig.fromJson(
@@ -55,6 +60,10 @@ class PlayfulConfiguration {
 
   /// Time source, mainly for tests.
   final DateTime Function()? clock;
+
+  /// Approves export, restore, deletion and sync. Defaults to
+  /// [DenyAllGuardian], which refuses them all.
+  final GuardianAuthorizer guardian;
 }
 
 /// Entry point for consumer apps.
@@ -88,7 +97,10 @@ class PlayfulLearningKit {
   }
 
   /// Version of this public API. Changes only with breaking changes.
-  static const apiVersion = 1;
+  ///
+  /// History: 1 (Phases 01-08). 2 (Phase 09): backup, restore and sync
+  /// require a guardian; `profiles.delete` added.
+  static const apiVersion = 2;
 
   /// Starts the kit. Throws [ConfigurationProblem] when the rules refer to
   /// items that the catalog does not contain.
@@ -179,6 +191,30 @@ class PlayfulLearningKit {
 
   DateTime _now() => (configuration.clock ?? () => DateTime.now().toUtc())();
 
+  /// Asks the guardian; throws [GuardianDeniedException] unless approved.
+  /// An authorizer that throws counts as a denial.
+  Future<void> _authorize(
+    ProtectedOperation op,
+    String profileId, {
+    String? profileName,
+    String? detail,
+  }) async {
+    final request = GuardianRequest(
+      operation: op,
+      profileId: profileId,
+      appId: configuration.appId,
+      profileName: profileName,
+      detail: detail,
+    );
+    bool approved;
+    try {
+      approved = await configuration.guardian.authorize(request);
+    } catch (e) {
+      throw GuardianDeniedException(request, e);
+    }
+    if (!approved) throw GuardianDeniedException(request);
+  }
+
   /// Closes streams and storage.
   Future<void> close() async {
     await _results.close();
@@ -215,6 +251,22 @@ class ProfileApi {
 
   /// All local profiles.
   Future<List<Profile>> list() => _kit._repo.listProfiles();
+
+  /// Permanently deletes profile [id] and everything it owns, atomically.
+  /// Returns false when the profile does not exist. Requires
+  /// [ProtectedOperation.deleteProfile]; throws [GuardianDeniedException]
+  /// otherwise, deleting nothing.
+  Future<bool> delete(String id) async {
+    final p = await _kit._repo.getProfile(id);
+    await _kit._authorize(
+      ProtectedOperation.deleteProfile,
+      id,
+      profileName: p?.displayName,
+    );
+    final deleted = await _kit._repo.deleteProfile(id);
+    if (deleted) _kit._changes.add(null);
+    return deleted;
+  }
 }
 
 /// Event submission.
@@ -253,6 +305,7 @@ class EventApi {
     double? accuracy,
     String? difficulty,
     int? attempts,
+    String? localDate,
     Map<String, Object?> extra = const {},
   }) => submit(
     PlayfulEvent(
@@ -268,6 +321,7 @@ class EventApi {
         'accuracy': ?accuracy,
         'difficulty': ?difficulty,
         'attempts': ?attempts,
+        'local_date': ?localDate,
       },
     ),
   );
@@ -541,37 +595,65 @@ class RoomApi {
 
 /// Backup, restore and (when an app supplies a transport) sync of profiles.
 ///
+/// Every method asks [PlayfulConfiguration.guardian] first and throws
+/// [GuardianDeniedException] (reading and changing nothing) unless a guardian
+/// approved. With the default [DenyAllGuardian] all of them are refused.
 /// Nothing leaves the device unless the app calls [pushTo] with its own
-/// [SyncTransport]. Do that only with the guardian's consent.
+/// [SyncTransport].
 class BackupApi {
   BackupApi._(this._kit);
   final PlayfulLearningKit _kit;
 
   /// A consistent copy of everything stored for [profileId], or null if the
-  /// profile does not exist.
-  Future<ProfileSnapshot?> export(String profileId) =>
-      ProfileSnapshot.export(_kit._repo, profileId, now: _kit._now());
+  /// profile does not exist. Requires [ProtectedOperation.exportProfile].
+  Future<ProfileSnapshot?> export(String profileId) async {
+    await _kit._authorize(ProtectedOperation.exportProfile, profileId);
+    return exportProfileSnapshot(_kit._repo, profileId, now: _kit._now());
+  }
 
   /// Restores [snapshot] as a new profile. Throws [SnapshotConflictException]
-  /// if the profile already exists. Data is never merged or overwritten.
+  /// if the profile already exists; data is never merged or overwritten.
+  /// Requires [ProtectedOperation.restoreProfile].
   Future<void> restore(ProfileSnapshot snapshot) async {
-    await snapshot.restore(_kit._repo);
+    await _kit._authorize(
+      ProtectedOperation.restoreProfile,
+      snapshot.profile.id,
+      profileName: snapshot.profile.displayName,
+      detail: 'snapshot taken ${snapshot.exportedAt.toIso8601String()}',
+    );
+    await _restore(snapshot);
+  }
+
+  Future<void> _restore(ProfileSnapshot snapshot) async {
+    await restoreProfileSnapshot(_kit._repo, snapshot);
     _kit._changes.add(null);
   }
 
   /// Uploads a snapshot of [profileId] through [transport].
+  /// Requires [ProtectedOperation.sync] (one approval covers the export).
   Future<void> pushTo(SyncTransport transport, String profileId) async {
-    final s = await export(profileId);
+    await _kit._authorize(ProtectedOperation.sync, profileId, detail: 'upload');
+    final s = await exportProfileSnapshot(
+      _kit._repo,
+      profileId,
+      now: _kit._now(),
+    );
     if (s == null) throw StateError('Unknown profile "$profileId"');
     await transport.push(s);
   }
 
   /// Downloads and restores [profileId] from [transport] into this store.
-  /// Returns false when the transport has no copy.
+  /// Returns false when the transport has no copy. Requires
+  /// [ProtectedOperation.sync] (one approval covers the restore).
   Future<bool> restoreFrom(SyncTransport transport, String profileId) async {
+    await _kit._authorize(
+      ProtectedOperation.sync,
+      profileId,
+      detail: 'download',
+    );
     final s = await transport.pull(profileId);
     if (s == null) return false;
-    await restore(s);
+    await _restore(s);
     return true;
   }
 }

@@ -59,3 +59,18 @@
 - Android runtime attempt: installed emulator and an API 34 image, created AVD `plk_test`. Debug APK installs failed when the Android system server died. A release APK installed successfully, but the launch did not complete. Then `vn.dienvu.vietnamese_learning` appeared installed and running on the same emulator, so another workflow is using it. Stopped testing there to avoid disturbing that work (rule G). The emulator was left running and nothing was removed.
 - Processes stopped: only this project's own stuck `flutter test` run, its Gradle wrapper, and Gradle and Kotlin daemons holding this project's lock files. IDE daemons and unrelated processes were left alone.
 - Added RELEASE_READINESS.md, docs/DEPENDENCIES.md and README run instructions.
+
+## Phase 09: integration readiness, data integrity and child safety (branch phase-09-integration-readiness, PR #3)
+
+| Milestone | Commit | Summary |
+|-----------|--------|---------|
+| 1 Baseline audit | 0bb1a6c | Found and fixed unserialized `InMemoryRepository` transactions; corrected docs that called synthetic migration tests real and claimed FKs and Android verification that did not exist (`docs/PHASE09_BASELINE_AUDIT.md`). |
+| 2 Data integrity | be302f9 | Schema 2 (cascading FKs, orphan quarantine), `deleteProfile`, UPSERT for profiles (REPLACE would have cascade-wiped data), version check before any write, migration 1 frozen by hash. |
+| 3 Guardian | e06761f | `GuardianAuthorizer`, deny by default, `kit.profiles.delete`, unguarded functions moved out of the SDK surface, apiVersion 2, 0.2.0, `docs/PRIVACY.md`. |
+| 4 Scoring audit | 9619f33 | Attempts bonus out of score, per-activity daily XP caps, local active days, invariant tests (fail on old rules), `docs/SCORING.md`. |
+| 5 Android runtime | 3c635ab, 360bf64 | New isolated AVD `plk_phase09` on port 5584 (did not reuse `plk_test`). Two-process test with `am force-stop` between phases passes. Found and fixed a duplicate Room tab. |
+| 6 3D performance | 5242c98 | Release benchmark on Windows (GPU) and the Android emulator. Fixed GPU view and ticker leaks on fallback and early unmount (`docs/PERFORMANCE.md`). |
+| 7 CI | bbab400, e498fe6, 360bf64 | Fallback and Android emulator runtime tests gate merges; GPU test labelled informational; actions updated. CI run 52963732179 green. |
+| 8 Integration | ae99e65, e498fe6 | Git consumers could not resolve the kit; fixed with relative path deps, verified with an external project. `docs/INTEGRATION.md` rewritten. |
+
+Machine safety: no unrelated process was stopped. Only processes started by this work were stopped: hung test runs, the benchmark app and `flutter run` launchers. The `plk_test` AVD and its data were left untouched. Emulator display size was changed on `plk_phase09` for one run and reset afterwards. No other repository was modified.

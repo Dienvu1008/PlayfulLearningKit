@@ -26,6 +26,7 @@ class PlayfulBootstrap extends StatefulWidget {
     this.databasePath,
     this.preferences = const PlayfulPreferences(),
     this.renderers = const RendererRegistry(),
+    this.guardian = const DenyAllGuardian(),
   });
 
   /// Snake-case id of the consumer app.
@@ -54,6 +55,9 @@ class PlayfulBootstrap extends StatefulWidget {
 
   /// Renderers.
   final RendererRegistry renderers;
+
+  /// Approves export, restore, deletion and sync. Defaults to denying all.
+  final GuardianAuthorizer guardian;
 
   @override
   State<PlayfulBootstrap> createState() => _PlayfulBootstrapState();
@@ -90,6 +94,7 @@ class _PlayfulBootstrapState extends State<PlayfulBootstrap> {
         repository: repo,
         gamification: pack.gamification,
         catalog: pack.catalog,
+        guardian: widget.guardian,
       ),
     );
     _kit = kit;

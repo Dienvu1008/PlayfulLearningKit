@@ -1,6 +1,6 @@
 name: playful_render_3d
 description: Optional GLB model viewer for PlayfulLearningKit, built on three_js. Falls back to 2D when unsupported.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 resolution: workspace
 environment:
@@ -9,8 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  playful_flutter: any
-  playful_kit: any
+  playful_flutter:
+    path: ../playful_flutter
+  playful_kit:
+    path: ../playful_kit
   three_js: ^0.3.1
 dev_dependencies:
   flutter_test:

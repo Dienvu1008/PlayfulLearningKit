@@ -110,7 +110,6 @@ class _HomeShellState extends State<HomeShell> {
         ),
         NavigationDestination(icon: Icon(Icons.pets), label: 'Friends'),
         NavigationDestination(icon: Icon(Icons.bed), label: 'Room'),
-        NavigationDestination(icon: Icon(Icons.bed), label: 'Room'),
       ],
     ),
   );

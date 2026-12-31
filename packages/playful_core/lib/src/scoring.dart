@@ -11,7 +11,7 @@ class ScoringConfig {
     this.completionPoints = 40,
     this.accuracyPoints = 40,
     this.difficultyPoints = const {'easy': 0, 'medium': 5, 'hard': 10},
-    this.effortPoints = 10,
+    this.effortPoints = 0,
     this.effortMinAttempts = 2,
   });
 
@@ -21,7 +21,7 @@ class ScoringConfig {
     final c = ScoringConfig(
       completionPoints: r.optInt('completion_points', 40),
       accuracyPoints: r.optInt('accuracy_points', 40),
-      effortPoints: r.optInt('effort_points', 10),
+      effortPoints: r.optInt('effort_points', 0),
       effortMinAttempts: r.optInt('effort_min_attempts', 2),
       difficultyPoints: diff.isEmpty
           ? const {'easy': 0, 'medium': 5, 'hard': 10}
@@ -56,7 +56,10 @@ class ScoringConfig {
   /// Bonus points by difficulty label.
   final Map<String, int> difficultyPoints;
 
-  /// Points for persisting through several attempts.
+  /// Points added to the activity score after several attempts. Defaults to
+  /// 0 and is discouraged: it makes a retry score higher than the same result
+  /// on the first try. Reward persistence with a capped XP rule instead (see
+  /// docs/SCORING.md).
   final int effortPoints;
 
   /// Attempts needed to earn [effortPoints].
@@ -107,7 +110,8 @@ class ScoringEngine {
       if (bonus != null && bonus > 0) parts['difficulty'] = bonus;
     }
     final attempts = a['attempts'];
-    if (attempts is int &&
+    if (config.effortPoints > 0 &&
+        attempts is int &&
         attempts >= config.effortMinAttempts &&
         a['completed'] == true) {
       parts['effort'] = config.effortPoints;

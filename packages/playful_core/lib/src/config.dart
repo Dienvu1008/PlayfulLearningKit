@@ -59,6 +59,7 @@ class XpRule {
     this.conditions = const [],
     this.xp = 0,
     this.scoreFactor = 0,
+    this.maxPerActivityPerDay,
   });
 
   /// Parses a rule.
@@ -68,7 +69,17 @@ class XpRule {
     if (xp < 0 || factor < 0) {
       throw ConfigException(r.path, 'xp and score_factor must not be negative');
     }
+    final cap = r.has('max_per_activity_per_day')
+        ? r.integer('max_per_activity_per_day')
+        : null;
+    if (cap != null && cap < 1) {
+      throw ConfigException(
+        '${r.path}.max_per_activity_per_day',
+        'must be at least 1',
+      );
+    }
     return XpRule(
+      maxPerActivityPerDay: cap,
       id: r.string('id'),
       eventTypes: r.strings('event_types'),
       conditions: Condition.list(r, 'conditions'),
@@ -92,6 +103,12 @@ class XpRule {
   /// XP per activity score point (`floor(score * factor)`).
   final double scoreFactor;
 
+  /// How many times this rule may award XP for the same activity on the same
+  /// day (see `PlayfulEvent.activityDay`). Null means no limit. Use it on
+  /// participation and persistence rules so repeating an activity many times
+  /// in a row cannot farm XP.
+  final int? maxPerActivityPerDay;
+
   /// JSON form.
   Map<String, Object?> toJson() => {
     'id': id,
@@ -99,6 +116,8 @@ class XpRule {
     'conditions': [for (final c in conditions) c.toJson()],
     'xp': xp,
     'score_factor': scoreFactor,
+    if (maxPerActivityPerDay != null)
+      'max_per_activity_per_day': maxPerActivityPerDay,
   };
 }
 

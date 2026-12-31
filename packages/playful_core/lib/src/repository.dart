@@ -15,6 +15,12 @@ abstract class PlayfulRepository {
   /// Inserts or replaces a profile.
   Future<void> saveProfile(Profile profile);
 
+  /// Deletes the profile [id] and every record it owns (events, XP ledger,
+  /// counters, activity history, achievements, grants, inventory and
+  /// documents) atomically. Returns false, changing nothing, when the profile
+  /// does not exist. Records of other profiles are never touched.
+  Future<bool> deleteProfile(String id);
+
   /// All profiles ordered by creation time.
   Future<List<Profile>> listProfiles();
 

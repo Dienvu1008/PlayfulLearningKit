@@ -49,7 +49,7 @@ Any exception rolls back the whole transaction. The event is then not recorded a
 
 ## Persistence and consistency
 
-Repository interface in `playful_core`. SQLite implementation uses WAL, foreign keys, `user_version` migrations. Consistency model: single writer per database file, serializable per-event transactions. Future sync (not implemented) appends to the same event and grant logs, which are keyed by globally unique ids, so merges are set unions. Ownership boundary: a profile belongs to one local store; `sourceApp` is recorded on every event but does not partition inventory, so multiple apps share one profile when they share a store.
+Repository interface in `playful_core`. SQLite implementation uses WAL, `user_version` migrations and, from schema 2, foreign keys from every profile-owned table to `profiles` with `ON DELETE CASCADE` (schema 1 had none). Consistency model: single writer per database file, serializable per-event transactions. Future sync (not implemented) appends to the same event and grant logs, which are keyed by globally unique ids, so merges are set unions. Ownership boundary: a profile belongs to one local store; `sourceApp` is recorded on every event but does not partition inventory, so multiple apps share one profile when they share a store.
 
 ## Content and assets
 
@@ -62,3 +62,13 @@ Content packs are directories with `manifest.json`, catalog JSON and asset files
 ## Responsible design
 
 No negative XP, no streak punishment, no timers, no randomized rewards, no ads, no network by default. Rarity is a descriptive label only. See ADR 0006.
+
+## Phase 09 additions
+
+- **Ownership and lifecycle.** Profile-owned tables reference `profiles` with `ON DELETE CASCADE` (schema 2). Both repositories refuse writes for unknown profiles. `deleteProfile` is atomic.
+- **Guardian boundary.** `playful_kit` asks a `GuardianAuthorizer` before export, restore, delete and sync; default denies. Unguarded storage functions live in `package:playful_core/storage_admin.dart`, which the SDK does not export.
+- **Transactions.** Both repositories serialize transactions; nested calls join the outer transaction.
+- **Packaging.** Kit packages depend on each other by relative path, so a Git dependency on `packages/playful_kit` resolves all of them from one commit.
+- **3D lifecycle.** `ModelViewer3D` releases its GL context when it falls back and stops a ticker that three_js starts late.
+
+Details: `docs/DATABASE.md`, `docs/PRIVACY.md`, `docs/SCORING.md`, `docs/PERFORMANCE.md`, `docs/INTEGRATION.md`.
