@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+.packages
+pubspec.lock
+*.db
+*.db-wal
+*.db-shm
+.idea/
+*.iml
+.flutter-plugins*

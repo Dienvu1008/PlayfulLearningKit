@@ -1,0 +1,6 @@
+name: playful_learning_kit_workspace
+publish_to: none
+environment:
+  sdk: ^3.13.0
+workspace:
+  - packages/playful_core
