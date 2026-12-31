@@ -55,17 +55,29 @@ class SqliteRepository implements PlayfulRepository {
 
   static Database _prepare(Database db, List<String> scripts) {
     try {
-      db.execute('PRAGMA foreign_keys = ON');
-      db.execute('PRAGMA journal_mode = WAL');
+      // Check the version before anything writes to the file, so a database
+      // from a newer build is never modified.
       final current =
           db.select('PRAGMA user_version').first.values.first as int;
       if (current > scripts.length) {
         throw DatabaseTooNewException(current, scripts.length);
       }
+      db.execute('PRAGMA journal_mode = WAL');
+      // Table rebuilds in migrations need FK enforcement off. The PRAGMA has
+      // no effect inside a transaction, so it is switched here, and each
+      // migration verifies integrity with foreign_key_check before commit.
+      db.execute('PRAGMA foreign_keys = OFF');
       for (var v = current; v < scripts.length; v++) {
         db.execute('BEGIN IMMEDIATE');
         try {
           db.execute(scripts[v]);
+          final broken = db.select('PRAGMA foreign_key_check');
+          if (broken.isNotEmpty) {
+            throw StateError(
+              'Migration ${v + 1} left ${broken.length} rows that violate '
+              'foreign keys (first: ${broken.first}); rolled back',
+            );
+          }
           db.execute('PRAGMA user_version = ${v + 1}');
           db.execute('COMMIT');
         } catch (_) {
@@ -73,6 +85,7 @@ class SqliteRepository implements PlayfulRepository {
           rethrow;
         }
       }
+      db.execute('PRAGMA foreign_keys = ON');
       return db;
     } catch (_) {
       db.close();
@@ -128,16 +141,33 @@ class SqliteRepository implements PlayfulRepository {
 
   @override
   Future<void> saveProfile(Profile p) async =>
-      _db.execute('INSERT OR REPLACE INTO profiles VALUES (?,?,?,?,?,?,?,?)', [
-        p.id,
-        p.displayName,
-        p.originApp,
-        p.xp,
-        p.level,
-        _t(p.createdAt),
-        _t(p.updatedAt),
-        p.schemaVersion,
-      ]);
+      // UPSERT, never INSERT OR REPLACE: REPLACE deletes the old row, which
+      // would fire ON DELETE CASCADE and wipe everything the profile owns.
+      _db.execute(
+        'INSERT INTO profiles VALUES (?,?,?,?,?,?,?,?) '
+        'ON CONFLICT(id) DO UPDATE SET display_name = excluded.display_name, '
+        'origin_app = excluded.origin_app, xp = excluded.xp, '
+        'level = excluded.level, created_at = excluded.created_at, '
+        'updated_at = excluded.updated_at, '
+        'schema_version = excluded.schema_version',
+        [
+          p.id,
+          p.displayName,
+          p.originApp,
+          p.xp,
+          p.level,
+          _t(p.createdAt),
+          _t(p.updatedAt),
+          p.schemaVersion,
+        ],
+      );
+
+  /// Relies on ON DELETE CASCADE (schema 2), inside a transaction.
+  @override
+  Future<bool> deleteProfile(String id) => transaction(() async {
+    _db.execute('DELETE FROM profiles WHERE id = ?', [id]);
+    return _db.updatedRows == 1;
+  });
 
   @override
   Future<List<Profile>> listProfiles() async => [

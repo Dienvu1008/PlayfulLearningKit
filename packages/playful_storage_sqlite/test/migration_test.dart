@@ -5,6 +5,8 @@ import 'package:playful_storage_sqlite/playful_storage_sqlite.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:test/test.dart';
 
+/// Tests of the migration *runner* using synthetic scripts. The real production
+/// migration history is tested in schema_v2_test.dart.
 void main() {
   late Directory dir;
   late String path;
@@ -45,13 +47,15 @@ void main() {
     await repo.close();
   }
 
-  test('the shipped schema is version 1', () async {
-    await seed();
-    expect(version(), 1);
-    expect(SqliteRepository.schemaVersion, 1);
-  });
+  test(
+    'a store built with only the released migration 1 is at version 1',
+    () async {
+      await seed();
+      expect(version(), 1);
+    },
+  );
 
-  test('upgrading v1 to v2 keeps every row and applies the change', () async {
+  test('runner: a synthetic second migration keeps every row and applies the change', () async {
     await seed();
     final up = SqliteRepository.open(
       path,
@@ -71,7 +75,7 @@ void main() {
     expect(cols, contains('avatar'));
   });
 
-  test('a failing migration leaves the database at its old version, untouched', () async {
+  test('runner: a failing migration leaves the database at its old version, untouched', () async {
     await seed();
     expect(
       () => SqliteRepository.open(

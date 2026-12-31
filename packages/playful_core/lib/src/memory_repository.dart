@@ -63,12 +63,34 @@ class InMemoryRepository implements PlayfulRepository {
     }
   }
 
+  /// Mirrors the SQLite foreign keys: profile-owned records need their profile.
+  void _owner(String profileId) {
+    if (!_profiles.containsKey(profileId)) {
+      throw StateError('FOREIGN KEY: profile "$profileId" does not exist');
+    }
+  }
+
   @override
   Future<Profile?> getProfile(String id) async => _profiles[id];
 
   @override
   Future<void> saveProfile(Profile profile) async =>
       _profiles[profile.id] = profile;
+
+  @override
+  Future<bool> deleteProfile(String id) => transaction(() async {
+    if (_profiles.remove(id) == null) return false;
+    final p = '$id\u0000';
+    _events.removeWhere((_, e) => e.profileId == id);
+    _xp.removeWhere((t) => t.profileId == id);
+    _counters.remove(id);
+    _activities.removeWhere((k, _) => k.startsWith(p));
+    _achievements.removeWhere((k, _) => k.startsWith(p));
+    _grants.removeWhere((k, _) => k.startsWith(p));
+    _inventory.removeWhere((k, _) => k.startsWith(p));
+    _docs.removeWhere((k, _) => k.startsWith(p));
+    return true;
+  });
 
   @override
   Future<List<Profile>> listProfiles() async =>
@@ -83,6 +105,7 @@ class InMemoryRepository implements PlayfulRepository {
 
   @override
   Future<void> addEventRecord(EventRecord r) async {
+    _owner(r.profileId);
     final k = _ek(r.sourceApp, r.eventId);
     if (_events.containsKey(k)) {
       throw StateError('event $k already stored');
@@ -101,7 +124,10 @@ class InMemoryRepository implements PlayfulRepository {
   }
 
   @override
-  Future<void> addXpTransaction(XpTransaction t) async => _xp.add(t);
+  Future<void> addXpTransaction(XpTransaction t) async {
+    _owner(t.profileId);
+    _xp.add(t);
+  }
 
   @override
   Future<List<XpTransaction>> listXpTransactions(
@@ -119,8 +145,10 @@ class InMemoryRepository implements PlayfulRepository {
       Map.of(_counters[profileId] ?? const {});
 
   @override
-  Future<void> setCounter(String profileId, String key, int value) async =>
-      (_counters[profileId] ??= {})[key] = value;
+  Future<void> setCounter(String profileId, String key, int value) async {
+    _owner(profileId);
+    (_counters[profileId] ??= {})[key] = value;
+  }
 
   String _ak(String p, String a) => '$p\u0000$a';
 
@@ -134,16 +162,20 @@ class InMemoryRepository implements PlayfulRepository {
         ..sort((a, b) => a.activityId.compareTo(b.activityId));
 
   @override
-  Future<void> saveActivityProgress(ActivityProgress p) async =>
-      _activities[_ak(p.profileId, p.activityId)] = p;
+  Future<void> saveActivityProgress(ActivityProgress p) async {
+    _owner(p.profileId);
+    _activities[_ak(p.profileId, p.activityId)] = p;
+  }
 
   @override
   Future<AchievementRecord?> getAchievement(String p, String a) async =>
       _achievements[_ak(p, a)];
 
   @override
-  Future<void> saveAchievement(AchievementRecord r) async =>
-      _achievements[_ak(r.profileId, r.achievementId)] = r;
+  Future<void> saveAchievement(AchievementRecord r) async {
+    _owner(r.profileId);
+    _achievements[_ak(r.profileId, r.achievementId)] = r;
+  }
 
   @override
   Future<List<AchievementRecord>> listAchievements(String profileId) async =>
@@ -151,6 +183,7 @@ class InMemoryRepository implements PlayfulRepository {
 
   @override
   Future<bool> tryAddGrant(GrantRecord g) async {
+    _owner(g.profileId);
     final k = _ak(g.profileId, g.key);
     if (_grants.containsKey(k)) return false;
     _grants[k] = g;
@@ -167,8 +200,10 @@ class InMemoryRepository implements PlayfulRepository {
       _inventory[_ak(p, i)];
 
   @override
-  Future<void> saveInventoryEntry(InventoryEntry e) async =>
-      _inventory[_ak(e.profileId, e.itemId)] = e;
+  Future<void> saveInventoryEntry(InventoryEntry e) async {
+    _owner(e.profileId);
+    _inventory[_ak(e.profileId, e.itemId)] = e;
+  }
 
   @override
   Future<List<InventoryEntry>> listInventory(String profileId) async =>
@@ -183,7 +218,10 @@ class InMemoryRepository implements PlayfulRepository {
     String kind,
     String id,
     Map<String, Object?> json,
-  ) async => _docs[_dk(profileId, kind, id)] = jsonEncode(json);
+  ) async {
+    _owner(profileId);
+    _docs[_dk(profileId, kind, id)] = jsonEncode(json);
+  }
 
   @override
   Future<Map<String, Object?>?> getDocument(

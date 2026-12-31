@@ -78,8 +78,18 @@ void main() {
     ),
   );
 
-  setUp(() {
+  setUp(() async {
     repo = InMemoryRepository();
+    for (final id in ['p1', 'p2']) {
+      await repo.saveProfile(
+        Profile(
+          id: id,
+          displayName: id,
+          createdAt: fixedNow,
+          updatedAt: fixedNow,
+        ),
+      );
+    }
     engine = CharacterEngine(
       repository: repo,
       catalog: catalog,
@@ -180,6 +190,14 @@ void main() {
 
     test('items must be owned and the character unlocked', () async {
       final fresh = InMemoryRepository();
+      await fresh.saveProfile(
+        Profile(
+          id: 'p1',
+          displayName: 'p1',
+          createdAt: fixedNow,
+          updatedAt: fixedNow,
+        ),
+      );
       final e = CharacterEngine(
         repository: fresh,
         catalog: catalog,
