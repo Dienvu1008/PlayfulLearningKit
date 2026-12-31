@@ -65,13 +65,19 @@ class PlayfulConfiguration {
 /// final result = await kit.events.submit(PlayfulEvent(...));
 /// ```
 class PlayfulLearningKit {
-  PlayfulLearningKit._(this.configuration, this._processor) {
+  PlayfulLearningKit._(this.configuration, this._processor)
+    : _characterEngine = CharacterEngine(
+        repository: configuration.repository,
+        catalog: configuration.catalog,
+        clock: configuration.clock,
+      ) {
     profiles = ProfileApi._(this);
     events = EventApi._(this);
     progress = ProgressApi._(this);
     achievements = AchievementApi._(this);
     inventory = InventoryApi._(this);
     collections = CollectionApi._(this);
+    characters = CharacterApi._(this);
   }
 
   /// Version of this public API. Changes only with breaking changes.
@@ -117,6 +123,7 @@ class PlayfulLearningKit {
   /// The configuration used.
   final PlayfulConfiguration configuration;
   final EventProcessor _processor;
+  final CharacterEngine _characterEngine;
   final _results = StreamController<EventResult>.broadcast();
   final _changes = StreamController<void>.broadcast();
 
@@ -137,6 +144,9 @@ class PlayfulLearningKit {
 
   /// Collections.
   late final CollectionApi collections;
+
+  /// Characters and customization.
+  late final CharacterApi characters;
 
   /// Content definitions in use.
   ContentCatalog get catalog => configuration.catalog;
@@ -334,4 +344,92 @@ class CollectionApi {
         ),
     ];
   }
+}
+
+/// Characters: unlocking, selection and customization.
+///
+/// Compatibility rules live in the engine; check [EquipOutcome.rejection]
+/// instead of re-implementing them in UI code.
+class CharacterApi {
+  CharacterApi._(this._kit);
+  final PlayfulLearningKit _kit;
+
+  CharacterEngine get _e => _kit._characterEngine;
+
+  /// Every character in the catalog and whether the profile has unlocked it.
+  Future<List<CharacterStatus>> list(String profileId) async {
+    final owned = {for (final c in await _e.ownedCharacters(profileId)) c.id};
+    return [
+      for (final c in _kit.catalog.characters)
+        CharacterStatus(c, owned.contains(c.id)),
+    ];
+  }
+
+  /// A character with its outfit, or null if unknown or locked.
+  Future<CharacterView?> view(String profileId, String characterId) async {
+    final inst = await _e.instance(profileId, characterId);
+    if (inst == null) return null;
+    final def = _kit.catalog.character(characterId)!;
+    return CharacterView(def, inst, {
+      for (final e in inst.equipped.entries)
+        if (_kit.catalog.item(e.value) != null)
+          e.key: _kit.catalog.item(e.value)!,
+    });
+  }
+
+  /// The selected character, or the first unlocked one, or null.
+  Future<CharacterView?> active(String profileId) async {
+    final id = await _e.activeCharacterId(profileId);
+    return id == null ? null : view(profileId, id);
+  }
+
+  /// Selects a character. Returns false if it is locked or unknown.
+  Future<bool> select(String profileId, String characterId) async {
+    final ok = await _e.select(profileId, characterId);
+    if (ok) _kit._changes.add(null);
+    return ok;
+  }
+
+  /// Puts an owned wearable on a character.
+  Future<EquipOutcome> equip(
+    String profileId,
+    String characterId,
+    String itemId,
+  ) async {
+    final r = await _e.equip(profileId, characterId, itemId);
+    if (r.isOk) _kit._changes.add(null);
+    return r;
+  }
+
+  /// Takes off the item in [slot].
+  Future<EquipOutcome> unequip(
+    String profileId,
+    String characterId,
+    String slot,
+  ) async {
+    final r = await _e.unequip(profileId, characterId, slot);
+    if (r.isOk) _kit._changes.add(null);
+    return r;
+  }
+
+  /// Owned items that fit the character, optionally for one [slot].
+  Future<List<ItemDefinition>> wearables(
+    String profileId,
+    String characterId, {
+    String? slot,
+  }) => _e.wearablesFor(profileId, characterId, slot: slot);
+
+  /// Whether [itemId] fits [characterId] (ignores ownership). Null means it
+  /// fits.
+  EquipRejection? fit(String characterId, String itemId) {
+    final c = _kit.catalog.character(characterId);
+    final i = _kit.catalog.item(itemId);
+    if (c == null) return EquipRejection.unknownCharacter;
+    if (i == null) return EquipRejection.unknownItem;
+    return _e.fit(c, i);
+  }
+
+  /// The animation to play for [name]; always playable.
+  CharacterAnimation animation(String characterId, String name) =>
+      _e.animation(characterId, name);
 }

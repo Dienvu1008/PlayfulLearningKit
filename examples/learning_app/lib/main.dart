@@ -91,7 +91,11 @@ class _HomeShellState extends State<HomeShell> {
     body: RewardListener(
       child: IndexedStack(
         index: _tab,
-        children: const [ActivitiesPage(), GalleryPage()],
+        children: const [
+          ActivitiesPage(),
+          GalleryPage(categories: {'sticker', 'badge'}),
+          CharactersPage(),
+        ],
       ),
     ),
     bottomNavigationBar: NavigationBar(
@@ -103,6 +107,7 @@ class _HomeShellState extends State<HomeShell> {
           icon: Icon(Icons.collections_bookmark),
           label: 'Gallery',
         ),
+        NavigationDestination(icon: Icon(Icons.pets), label: 'Friends'),
       ],
     ),
   );

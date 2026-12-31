@@ -55,6 +55,15 @@
                  ],
     "reward_rules":  [
                          {
+                             "id":  "welcome_friend",
+                             "grants":  [
+                                            {
+                                                "type":  "item",
+                                                "item":  "character_bolt"
+                                            }
+                                        ]
+                         },
+                         {
                              "id":  "first_completion",
                              "conditions":  [
                                                 {
@@ -99,6 +108,10 @@
                                             {
                                                 "type":  "item",
                                                 "item":  "sticker_comet"
+                                            },
+                                            {
+                                                "type":  "item",
+                                                "item":  "boots_blue"
                                             }
                                         ]
                          },
@@ -164,6 +177,10 @@
                                              {
                                                  "type":  "xp",
                                                  "amount":  40
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "character_pip"
                                              }
                                          ]
                          },
@@ -178,6 +195,10 @@
                                              {
                                                  "type":  "xp",
                                                  "amount":  30
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "hat_party"
                                              }
                                          ]
                          },
@@ -192,6 +213,10 @@
                                              {
                                                  "type":  "xp",
                                                  "amount":  30
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "scarf_red"
                                              }
                                          ]
                          },
@@ -201,7 +226,13 @@
                              "description":  "Earn 200 XP.",
                              "category":  "milestone",
                              "metric":  "xp.total",
-                             "threshold":  200
+                             "threshold":  200,
+                             "rewards":  [
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "glasses_round"
+                                             }
+                                         ]
                          },
                          {
                              "id":  "collector",
@@ -222,6 +253,10 @@
                                              {
                                                  "type":  "xp",
                                                  "amount":  40
+                                             },
+                                             {
+                                                 "type":  "item",
+                                                 "item":  "jetpack_small"
                                              }
                                          ]
                          }

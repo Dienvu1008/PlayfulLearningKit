@@ -85,3 +85,31 @@ class CollectionStatus {
   /// 0..1 completion.
   double get fraction => totalCount == 0 ? 0 : ownedCount / totalCount;
 }
+
+/// A character and whether the profile has unlocked it.
+class CharacterStatus {
+  /// Creates a status.
+  const CharacterStatus(this.definition, this.owned);
+
+  /// Static definition.
+  final CharacterDefinition definition;
+
+  /// Whether the unlock item is in the inventory.
+  final bool owned;
+}
+
+/// A character instance with its outfit resolved to item definitions.
+class CharacterView {
+  /// Creates a view.
+  const CharacterView(this.definition, this.instance, this.equipped);
+
+  /// Static definition.
+  final CharacterDefinition definition;
+
+  /// Stored state.
+  final CharacterInstance instance;
+
+  /// Worn items by slot. Items missing from the catalog are left out of this
+  /// view but stay in storage.
+  final Map<String, ItemDefinition> equipped;
+}

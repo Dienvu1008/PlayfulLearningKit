@@ -68,8 +68,15 @@ void main() {
     expect(progress.level.level, 2);
 
     final inv = await kit.inventory.list('kid_1');
-    expect(inv.map((i) => i.definition.id), ['sticker_star', 'sticker_rocket']);
-    expect(inv.first.entry.origin, 'rule:first_completion');
+    expect(inv.map((i) => i.definition.id).toSet(), {
+      'sticker_star',
+      'sticker_rocket',
+      'character_bolt',
+    });
+    expect(
+      inv.firstWhere((i) => i.definition.id == 'sticker_star').entry.origin,
+      'rule:first_completion',
+    );
 
     final space = (await kit.collections.list('kid_1')).single;
     expect(
@@ -86,7 +93,7 @@ void main() {
     );
     progress = (await kit.progress.of('kid_1'))!;
     expect(progress.xp, 50);
-    expect((await kit.inventory.list('kid_1')).length, 2);
+    expect((await kit.inventory.list('kid_1')).length, 3);
     final replay = await kit.events.report(
       eventId: 'evt_001',
       eventType: 'exercise_completed',
@@ -148,7 +155,21 @@ void main() {
       'accuracy': 0.95,
     });
     expect(again.completedCollections, isEmpty);
-    expect((await kit.inventory.list('kid_1')).length, 7);
+    final owned = {
+      for (final i in await kit.inventory.list('kid_1')) i.definition.id,
+    };
+    expect(owned.length, greaterThanOrEqualTo(11));
+    expect(
+      owned,
+      containsAll([
+        for (final i in space.items) i.id,
+        'badge_space_explorer',
+        'character_bolt',
+        'boots_blue',
+        'hat_party',
+        'antenna_spark',
+      ]),
+    );
     await kit.close();
   });
 
@@ -209,5 +230,80 @@ void main() {
       ),
       throwsA(isA<ArgumentError>()),
     );
+  });
+
+  test('characters: unlocked by rewards, customized, persisted', () async {
+    var kit = await PlayfulLearningKit.initialize(
+      configuration: _config('learning_demo', SqliteRepository.open(dbPath)),
+    );
+    await kit.profiles.ensure('kid_1', displayName: 'Mai');
+    expect(await kit.characters.active('kid_1'), isNull);
+
+    Future<void> send(String id, String type, {String? difficulty}) =>
+        kit.events.report(
+          eventId: id,
+          eventType: type,
+          profileId: 'kid_1',
+          activityId: 'act_$id',
+          occurredAt: DateTime.utc(2026, 3, 1),
+          completed: true,
+          difficulty: difficulty,
+        );
+    await send('1', 'exercise_completed', difficulty: 'hard'); // Bolt, boots
+    await send('2', 'lesson_completed');
+    await send('3', 'reading_activity_completed'); // third kind: hat
+
+    final list = await kit.characters.list('kid_1');
+    expect(
+      {for (final c in list) c.definition.id: c.owned},
+      {'char_bolt': true, 'char_pip': false},
+    );
+    expect((await kit.characters.active('kid_1'))!.definition.id, 'char_bolt');
+    expect(await kit.characters.select('kid_1', 'char_pip'), isFalse);
+
+    // Rules come from the engine, not from the UI.
+    expect(
+      (await kit.characters.equip(
+        'kid_1',
+        'char_bolt',
+        'boots_blue',
+      )).rejection,
+      EquipRejection.slotUnsupported,
+    );
+    expect(
+      (await kit.characters.equip(
+        'kid_1',
+        'char_bolt',
+        'jetpack_small',
+      )).rejection,
+      EquipRejection.itemNotOwned,
+    );
+    expect(
+      kit.characters.fit('char_pip', 'antenna_spark'),
+      EquipRejection.exclusiveToOtherCharacter,
+    );
+    expect(
+      (await kit.characters.equip('kid_1', 'char_bolt', 'hat_party')).isOk,
+      isTrue,
+    );
+
+    final changes = <void>[];
+    final sub = kit.changes.listen(changes.add);
+    await kit.characters.unequip('kid_1', 'char_bolt', 'head');
+    await kit.characters.equip('kid_1', 'char_bolt', 'hat_party');
+    await Future<void>.delayed(Duration.zero);
+    expect(changes.length, 2);
+    await sub.cancel();
+    await kit.close();
+
+    kit = await PlayfulLearningKit.initialize(
+      configuration: _config('learning_demo', SqliteRepository.open(dbPath)),
+    );
+    final view = (await kit.characters.active('kid_1'))!;
+    expect(view.equipped.keys, ['head']);
+    expect(view.equipped['head']!.id, 'hat_party');
+    expect(kit.characters.animation('char_bolt', 'celebrate').preset, 'bounce');
+    expect(kit.characters.animation('char_pip', 'play').preset, 'bounce');
+    await kit.close();
   });
 }

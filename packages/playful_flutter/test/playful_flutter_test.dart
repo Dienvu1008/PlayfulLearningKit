@@ -96,7 +96,9 @@ void main() {
   ) async {
     final kit = await tester.runAsync(_kit) as PlayfulLearningKit;
     await tester.runAsync(() => _complete(kit, 'e1'));
-    await tester.pumpWidget(_app(kit, const GalleryPage()));
+    await tester.pumpWidget(
+      _app(kit, const GalleryPage(categories: {'sticker', 'badge'})),
+    );
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
@@ -161,7 +163,9 @@ void main() {
     for (final size in const [Size(320, 568), Size(1280, 800)]) {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
-      await tester.pumpWidget(_app(kit, const GalleryPage()));
+      await tester.pumpWidget(
+        _app(kit, const GalleryPage(categories: {'sticker', 'badge'})),
+      );
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );

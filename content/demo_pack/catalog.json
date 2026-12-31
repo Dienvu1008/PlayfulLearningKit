@@ -1,245 +1,712 @@
 {
-    "schema_version":  1,
-    "pack_id":  "demo_space",
-    "version":  "1.0.0",
-    "assets":  [
-                   {
-                       "id":  "asset_sticker_star",
-                       "path":  "assets/stickers/sticker_star.svg",
-                       "format":  "svg",
-                       "sha256":  "5005998e0bd5033d8f8d033cb84dc2a0e08617cf8940c61eb0badc8d81947d63",
-                       "bytes":  470,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_sticker_rocket",
-                       "path":  "assets/stickers/sticker_rocket.svg",
-                       "format":  "svg",
-                       "sha256":  "a034052c77f2cf7fa9c04b3b32204999beca277455103d29f6074fe7be5c2b48",
-                       "bytes":  515,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_sticker_moon",
-                       "path":  "assets/stickers/sticker_moon.svg",
-                       "format":  "svg",
-                       "sha256":  "6759a349eff811cf461348945e0013fad24de1bae15101e492d8f0bd3c6cd9b7",
-                       "bytes":  423,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_sticker_planet",
-                       "path":  "assets/stickers/sticker_planet.svg",
-                       "format":  "svg",
-                       "sha256":  "c74c89914cd11d86821265931510b5f87ba2e2593bc1e222f5d933dd1cadd49d",
-                       "bytes":  453,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_sticker_comet",
-                       "path":  "assets/stickers/sticker_comet.svg",
-                       "format":  "svg",
-                       "sha256":  "c11de5301553a8e66b6f1325efaaec946487af81f033e6e839d53b59b82450fb",
-                       "bytes":  476,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_sticker_alien",
-                       "path":  "assets/stickers/sticker_alien.svg",
-                       "format":  "svg",
-                       "sha256":  "8f8b698227172cb3b0d0a6097c153c71f3635c29d24106944dc3600745569ae2",
-                       "bytes":  541,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   },
-                   {
-                       "id":  "asset_badge_space_explorer",
-                       "path":  "assets/stickers/badge_space_explorer.svg",
-                       "format":  "svg",
-                       "sha256":  "c8c1ad23a40e26b0202260f991bfa21ddfb79c6f706604c20a218dda20fa7cb5",
-                       "bytes":  416,
-                       "width":  128,
-                       "height":  128,
-                       "provenance":  {
-                                          "creator":  "PlayfulLearningKit contributors",
-                                          "source":  "original",
-                                          "license":  "LicenseRef-Pending-Owner-Decision",
-                                          "modifications":  "none"
-                                      }
-                   }
-               ],
-    "items":  [
-                  {
-                      "id":  "sticker_star",
-                      "name":  "Happy Star",
-                      "description":  "A cheerful star for your first activity.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "star"
-                               ],
-                      "rarity":  "common",
-                      "thumbnail":  "asset_sticker_star",
-                      "assets":  [
-                                     "asset_sticker_star"
-                                 ]
-                  },
-                  {
-                      "id":  "sticker_rocket",
-                      "name":  "Little Rocket",
-                      "description":  "Ready for liftoff.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "vehicle"
-                               ],
-                      "rarity":  "common",
-                      "thumbnail":  "asset_sticker_rocket",
-                      "assets":  [
-                                     "asset_sticker_rocket"
-                                 ]
-                  },
-                  {
-                      "id":  "sticker_moon",
-                      "name":  "Sleepy Moon",
-                      "description":  "The moon says well done.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "night"
-                               ],
-                      "rarity":  "common",
-                      "thumbnail":  "asset_sticker_moon",
-                      "assets":  [
-                                     "asset_sticker_moon"
-                                 ]
-                  },
-                  {
-                      "id":  "sticker_planet",
-                      "name":  "Ringed Planet",
-                      "description":  "A friendly planet with a ring.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "planet"
-                               ],
-                      "rarity":  "uncommon",
-                      "thumbnail":  "asset_sticker_planet",
-                      "assets":  [
-                                     "asset_sticker_planet"
-                                 ]
-                  },
-                  {
-                      "id":  "sticker_comet",
-                      "name":  "Rosy Comet",
-                      "description":  "Zooming across the sky.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "comet"
-                               ],
-                      "rarity":  "uncommon",
-                      "thumbnail":  "asset_sticker_comet",
-                      "assets":  [
-                                     "asset_sticker_comet"
-                                 ]
-                  },
-                  {
-                      "id":  "sticker_alien",
-                      "name":  "Friendly Alien",
-                      "description":  "Comes in peace and loves learning.",
-                      "category":  "sticker",
-                      "tags":  [
-                                   "space",
-                                   "character"
-                               ],
-                      "rarity":  "rare",
-                      "thumbnail":  "asset_sticker_alien",
-                      "assets":  [
-                                     "asset_sticker_alien"
-                                 ]
-                  },
-                  {
-                      "id":  "badge_space_explorer",
-                      "name":  "Space Explorer",
-                      "description":  "You found every space sticker!",
-                      "category":  "badge",
-                      "tags":  [
-                                   "space",
-                                   "badge"
-                               ],
-                      "rarity":  "special",
-                      "thumbnail":  "asset_badge_space_explorer",
-                      "assets":  [
-                                     "asset_badge_space_explorer"
-                                 ]
-                  }
-              ],
-    "collections":  [
-                        {
-                            "id":  "space",
-                            "name":  "Space Adventure",
-                            "description":  "Collect every sticker from the sky.",
-                            "thumbnail":  "asset_sticker_rocket",
-                            "items":  [
-                                          "sticker_star",
-                                          "sticker_rocket",
-                                          "sticker_moon",
-                                          "sticker_planet",
-                                          "sticker_comet",
-                                          "sticker_alien"
-                                      ],
-                            "rewards":  [
-                                            {
-                                                "type":  "item",
-                                                "item":  "badge_space_explorer"
-                                            },
-                                            {
-                                                "type":  "xp",
-                                                "amount":  50
-                                            }
-                                        ]
-                        }
-                    ]
+  "schema_version": 1,
+  "pack_id": "demo_space",
+  "version": "1.1.0",
+  "assets": [
+    {
+      "id": "asset_sticker_star",
+      "path": "assets/stickers/sticker_star.svg",
+      "format": "svg",
+      "sha256": "5005998e0bd5033d8f8d033cb84dc2a0e08617cf8940c61eb0badc8d81947d63",
+      "bytes": 470,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_sticker_rocket",
+      "path": "assets/stickers/sticker_rocket.svg",
+      "format": "svg",
+      "sha256": "a034052c77f2cf7fa9c04b3b32204999beca277455103d29f6074fe7be5c2b48",
+      "bytes": 515,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_sticker_moon",
+      "path": "assets/stickers/sticker_moon.svg",
+      "format": "svg",
+      "sha256": "6759a349eff811cf461348945e0013fad24de1bae15101e492d8f0bd3c6cd9b7",
+      "bytes": 423,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_sticker_planet",
+      "path": "assets/stickers/sticker_planet.svg",
+      "format": "svg",
+      "sha256": "c74c89914cd11d86821265931510b5f87ba2e2593bc1e222f5d933dd1cadd49d",
+      "bytes": 453,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_sticker_comet",
+      "path": "assets/stickers/sticker_comet.svg",
+      "format": "svg",
+      "sha256": "c11de5301553a8e66b6f1325efaaec946487af81f033e6e839d53b59b82450fb",
+      "bytes": 476,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_sticker_alien",
+      "path": "assets/stickers/sticker_alien.svg",
+      "format": "svg",
+      "sha256": "8f8b698227172cb3b0d0a6097c153c71f3635c29d24106944dc3600745569ae2",
+      "bytes": 541,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_badge_space_explorer",
+      "path": "assets/stickers/badge_space_explorer.svg",
+      "format": "svg",
+      "sha256": "c8c1ad23a40e26b0202260f991bfa21ddfb79c6f706604c20a218dda20fa7cb5",
+      "bytes": 416,
+      "width": 128,
+      "height": 128,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      }
+    },
+    {
+      "id": "asset_char_bolt",
+      "path": "assets/friends/char_bolt.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "f4c58ea06d9f177a4033d729de88484274ab98afb81aaf507b3e12af2afd644e",
+      "bytes": 1377
+    },
+    {
+      "id": "asset_char_pip",
+      "path": "assets/friends/char_pip.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "a8c7c0b585dbdaa44d700e457fc37e23b0a5695267013bf937315ced750dac10",
+      "bytes": 1295
+    },
+    {
+      "id": "asset_ov_hat_party",
+      "path": "assets/friends/ov_hat_party.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "c2153e4f1b72ca41b5d8f38688c30d136c64a3f2bcc36db5fd154f837497a127",
+      "bytes": 426
+    },
+    {
+      "id": "asset_th_hat_party",
+      "path": "assets/friends/th_hat_party.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "f4e3710e7e4c3fd80970d063f8b427a3a3b182a8d25db6ea31091b9b9527b13d",
+      "bytes": 426
+    },
+    {
+      "id": "asset_ov_glasses_round",
+      "path": "assets/friends/ov_glasses_round.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "13ed04af9affc923dd921cdd212389cd1333cb66141ca6aea3e22f73c326cd2b",
+      "bytes": 398
+    },
+    {
+      "id": "asset_th_glasses_round",
+      "path": "assets/friends/th_glasses_round.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "1e4134218db86fa8e3c0f883d2054e214543f8d47622e7748712f3b8f251a053",
+      "bytes": 400
+    },
+    {
+      "id": "asset_ov_scarf_red",
+      "path": "assets/friends/ov_scarf_red.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "068843f91b2f8159ded6bc1ade17290d189f32c9fd4b9e7fd7c23bbdf955454d",
+      "bytes": 410
+    },
+    {
+      "id": "asset_th_scarf_red",
+      "path": "assets/friends/th_scarf_red.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "4ca3085fee64e44103d6c2f0fa84bc2fbc31e605547ae9c55bf310bb4e4fd26a",
+      "bytes": 412
+    },
+    {
+      "id": "asset_ov_antenna_spark",
+      "path": "assets/friends/ov_antenna_spark.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "fb79e9cc1757c9c84ccda3bc31bbdf29548542ae7f8c7e8b690d714b81249174",
+      "bytes": 354
+    },
+    {
+      "id": "asset_th_antenna_spark",
+      "path": "assets/friends/th_antenna_spark.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "d6fdd6675f7ad3bbbe72a1ca8587b58a5f353beb601e849b68d1bff8a29d3290",
+      "bytes": 355
+    },
+    {
+      "id": "asset_ov_jetpack_small",
+      "path": "assets/friends/ov_jetpack_small.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "f272800a269e816ce36aa190ecd6a7265a58033b643a16b2db8cb080e9a39c55",
+      "bytes": 541
+    },
+    {
+      "id": "asset_th_jetpack_small",
+      "path": "assets/friends/th_jetpack_small.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "a61fa1c6ff159291482414cb521b6dd83b06f1f42c08671f54d812bc48e6dc97",
+      "bytes": 544
+    },
+    {
+      "id": "asset_ov_boots_blue",
+      "path": "assets/friends/ov_boots_blue.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "3ec8481afbd47fd849f2348eb547f4db36a5f05aa60d5d9bbe43a51b7ff23077",
+      "bytes": 483
+    },
+    {
+      "id": "asset_th_boots_blue",
+      "path": "assets/friends/th_boots_blue.svg",
+      "format": "svg",
+      "width": 256,
+      "height": 256,
+      "provenance": {
+        "creator": "PlayfulLearningKit contributors",
+        "source": "original",
+        "license": "LicenseRef-Pending-Owner-Decision",
+        "modifications": "none"
+      },
+      "sha256": "0bf5e3b85ca00a966b9949dcaf080cf9ea33b57983aed1d43f27e6adf0cab968",
+      "bytes": 486
+    }
+  ],
+  "items": [
+    {
+      "id": "sticker_star",
+      "name": "Happy Star",
+      "description": "A cheerful star for your first activity.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "star"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_sticker_star",
+      "assets": [
+        "asset_sticker_star"
+      ]
+    },
+    {
+      "id": "sticker_rocket",
+      "name": "Little Rocket",
+      "description": "Ready for liftoff.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "vehicle"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_sticker_rocket",
+      "assets": [
+        "asset_sticker_rocket"
+      ]
+    },
+    {
+      "id": "sticker_moon",
+      "name": "Sleepy Moon",
+      "description": "The moon says well done.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "night"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_sticker_moon",
+      "assets": [
+        "asset_sticker_moon"
+      ]
+    },
+    {
+      "id": "sticker_planet",
+      "name": "Ringed Planet",
+      "description": "A friendly planet with a ring.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "planet"
+      ],
+      "rarity": "uncommon",
+      "thumbnail": "asset_sticker_planet",
+      "assets": [
+        "asset_sticker_planet"
+      ]
+    },
+    {
+      "id": "sticker_comet",
+      "name": "Rosy Comet",
+      "description": "Zooming across the sky.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "comet"
+      ],
+      "rarity": "uncommon",
+      "thumbnail": "asset_sticker_comet",
+      "assets": [
+        "asset_sticker_comet"
+      ]
+    },
+    {
+      "id": "sticker_alien",
+      "name": "Friendly Alien",
+      "description": "Comes in peace and loves learning.",
+      "category": "sticker",
+      "tags": [
+        "space",
+        "character"
+      ],
+      "rarity": "rare",
+      "thumbnail": "asset_sticker_alien",
+      "assets": [
+        "asset_sticker_alien"
+      ]
+    },
+    {
+      "id": "badge_space_explorer",
+      "name": "Space Explorer",
+      "description": "You found every space sticker!",
+      "category": "badge",
+      "tags": [
+        "space",
+        "badge"
+      ],
+      "rarity": "special",
+      "thumbnail": "asset_badge_space_explorer",
+      "assets": [
+        "asset_badge_space_explorer"
+      ]
+    },
+    {
+      "id": "character_bolt",
+      "name": "Bolt the Robot",
+      "description": "A friendly robot who loves puzzles.",
+      "category": "character",
+      "tags": [
+        "character",
+        "robot"
+      ],
+      "rarity": "special",
+      "thumbnail": "asset_char_bolt",
+      "assets": [
+        "asset_char_bolt"
+      ]
+    },
+    {
+      "id": "character_pip",
+      "name": "Pip the Fox",
+      "description": "A curious fox who loves stories.",
+      "category": "character",
+      "tags": [
+        "character",
+        "animal"
+      ],
+      "rarity": "special",
+      "thumbnail": "asset_char_pip",
+      "assets": [
+        "asset_char_pip"
+      ]
+    },
+    {
+      "id": "hat_party",
+      "name": "Party Hat",
+      "description": "A pointy hat for celebrating.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "head"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_hat_party",
+      "assets": [
+        "asset_th_hat_party",
+        "asset_ov_hat_party"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "head",
+          "overlay": "asset_ov_hat_party",
+          "z": 20
+        }
+      }
+    },
+    {
+      "id": "glasses_round",
+      "name": "Round Glasses",
+      "description": "Looks very clever.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "face"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_glasses_round",
+      "assets": [
+        "asset_th_glasses_round",
+        "asset_ov_glasses_round"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "face",
+          "overlay": "asset_ov_glasses_round",
+          "z": 15
+        }
+      }
+    },
+    {
+      "id": "scarf_red",
+      "name": "Red Scarf",
+      "description": "Warm and cosy.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "neck"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_scarf_red",
+      "assets": [
+        "asset_th_scarf_red",
+        "asset_ov_scarf_red"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "neck",
+          "overlay": "asset_ov_scarf_red",
+          "z": 12
+        }
+      }
+    },
+    {
+      "id": "antenna_spark",
+      "name": "Spark Antenna",
+      "description": "Only robots can wear this.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "head"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_antenna_spark",
+      "assets": [
+        "asset_th_antenna_spark",
+        "asset_ov_antenna_spark"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "head",
+          "overlay": "asset_ov_antenna_spark",
+          "z": 20,
+          "characters": [
+            "char_bolt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "jetpack_small",
+      "name": "Little Jetpack",
+      "description": "Whoosh! For back-pack friends.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "back"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_jetpack_small",
+      "assets": [
+        "asset_th_jetpack_small",
+        "asset_ov_jetpack_small"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "back",
+          "overlay": "asset_ov_jetpack_small",
+          "z": -1
+        }
+      }
+    },
+    {
+      "id": "boots_blue",
+      "name": "Blue Boots",
+      "description": "Stomp stomp stomp.",
+      "category": "wearable",
+      "tags": [
+        "wearable",
+        "feet"
+      ],
+      "rarity": "common",
+      "thumbnail": "asset_th_boots_blue",
+      "assets": [
+        "asset_th_boots_blue",
+        "asset_ov_boots_blue"
+      ],
+      "attributes": {
+        "equip": {
+          "slot": "feet",
+          "overlay": "asset_ov_boots_blue",
+          "z": 12
+        }
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "space",
+      "name": "Space Adventure",
+      "description": "Collect every sticker from the sky.",
+      "thumbnail": "asset_sticker_rocket",
+      "items": [
+        "sticker_star",
+        "sticker_rocket",
+        "sticker_moon",
+        "sticker_planet",
+        "sticker_comet",
+        "sticker_alien"
+      ],
+      "rewards": [
+        {
+          "type": "item",
+          "item": "badge_space_explorer"
+        },
+        {
+          "type": "xp",
+          "amount": 50
+        },
+        {
+          "type": "item",
+          "item": "antenna_spark"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_bolt",
+      "name": "Bolt the Robot",
+      "description": "A friendly robot who loves puzzles.",
+      "unlock_item": "character_bolt",
+      "body_type": "boxy",
+      "slots": [
+        "head",
+        "face",
+        "neck",
+        "back"
+      ],
+      "base": "asset_char_bolt",
+      "animations": [
+        {
+          "name": "idle",
+          "preset": "none",
+          "duration_ms": 800,
+          "loop": false
+        },
+        {
+          "name": "wave",
+          "preset": "wiggle",
+          "duration_ms": 700,
+          "loop": false
+        },
+        {
+          "name": "celebrate",
+          "preset": "bounce",
+          "duration_ms": 900,
+          "loop": false
+        },
+        {
+          "name": "dance",
+          "preset": "wiggle",
+          "duration_ms": 600,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "id": "char_pip",
+      "name": "Pip the Fox",
+      "description": "A curious fox who loves stories.",
+      "unlock_item": "character_pip",
+      "body_type": "round",
+      "slots": [
+        "head",
+        "face",
+        "neck",
+        "feet"
+      ],
+      "base": "asset_char_pip",
+      "animations": [
+        {
+          "name": "idle",
+          "preset": "pulse",
+          "duration_ms": 2400,
+          "loop": true
+        },
+        {
+          "name": "wave",
+          "preset": "wiggle",
+          "duration_ms": 700,
+          "loop": false
+        },
+        {
+          "name": "celebrate",
+          "preset": "spin",
+          "duration_ms": 900,
+          "loop": false
+        },
+        {
+          "name": "play",
+          "preset": "bounce",
+          "duration_ms": 700,
+          "loop": true
+        }
+      ]
+    }
+  ]
 }

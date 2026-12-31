@@ -34,3 +34,16 @@ Not tested: Android runtime (no device or emulator), accessibility with a screen
 Total automated tests: 104 (103 unit/widget + 1 integration, integration not re-run in this milestone).
 
 Local note: after Windows or Android builds, `flutter test` in the app can fail with a shader "Vulkan" stage error from a stale build cache. `flutter clean` in the app fixes it. CI is unaffected.
+## Milestone 4: characters and customization (Phase 04)
+
+| Suite | Result |
+|-------|--------|
+| playful_core | 68 passed |
+| playful_storage_sqlite | 15 passed |
+| playful_kit | 6 passed |
+| tools/content_tool | 22 passed |
+| playful_flutter | 22 passed (includes real-SVG render check of 6 wearables on 2 characters) |
+| examples/learning_app | 1 passed |
+| flutter analyze | no issues |
+
+Total: 134 automated tests. Windows integration test not re-run locally this milestone (CI runs it). Characters are 2D only; interactions are limited to animation presets.

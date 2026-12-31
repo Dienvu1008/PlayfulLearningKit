@@ -21,9 +21,16 @@ Future<_GalleryData> _load(PlayfulLearningKit kit, String profileId) async =>
 /// Browse stickers, collections and achievements of the active profile.
 ///
 /// Independent of any consumer app UI: embed it as a page or tab.
+///
+/// [categories] limits the Stickers tab to item categories (for example
+/// {'sticker', 'badge'}), so characters and wearables can live on their own
+/// pages. Null shows every category.
 class GalleryPage extends StatelessWidget {
   /// Creates the gallery.
-  const GalleryPage({super.key});
+  const GalleryPage({super.key, this.categories});
+
+  /// Categories shown on the Stickers tab, or null for all.
+  final Set<String>? categories;
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
@@ -42,7 +49,7 @@ class GalleryPage extends StatelessWidget {
             query: _load,
             builder: (context, data) => TabBarView(
               children: [
-                _StickerGrid(data: data),
+                _StickerGrid(data: data, categories: categories),
                 _CollectionList(data: data),
                 _AchievementList(data: data),
               ],
@@ -57,8 +64,9 @@ class GalleryPage extends StatelessWidget {
 enum _Sort { newest, name }
 
 class _StickerGrid extends StatefulWidget {
-  const _StickerGrid({required this.data});
+  const _StickerGrid({required this.data, this.categories});
   final _GalleryData data;
+  final Set<String>? categories;
 
   @override
   State<_StickerGrid> createState() => _StickerGridState();
@@ -72,11 +80,18 @@ class _StickerGridState extends State<_StickerGrid> {
   @override
   Widget build(BuildContext context) {
     final catalog = PlayfulScope.of(context).kit.catalog;
-    final owned = {for (final i in widget.data.inventory) i.definition.id: i};
-    final categories = {for (final i in catalog.items) i.category}.toList()
-      ..sort();
-    var items = [
+    final shown = [
       for (final i in catalog.items)
+        if (widget.categories?.contains(i.category) ?? true) i,
+    ];
+    final owned = {
+      for (final i in widget.data.inventory)
+        if (widget.categories?.contains(i.definition.category) ?? true)
+          i.definition.id: i,
+    };
+    final categories = {for (final i in shown) i.category}.toList()..sort();
+    var items = [
+      for (final i in shown)
         if ((_category == null || i.category == _category) &&
             (_showLocked || owned.containsKey(i.id)))
           i,
@@ -103,7 +118,7 @@ class _StickerGridState extends State<_StickerGrid> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                '$ownedCount of ${catalog.items.length} found',
+                '$ownedCount of ${shown.length} found',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               ChoiceChip(

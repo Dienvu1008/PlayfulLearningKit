@@ -2,6 +2,8 @@
 library;
 
 export 'src/catalog.dart';
+export 'src/character_engine.dart';
+export 'src/characters.dart';
 export 'src/condition.dart';
 export 'src/config.dart';
 export 'src/event.dart';

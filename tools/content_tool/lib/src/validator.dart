@@ -322,6 +322,10 @@ class PackValidator {
       ],
       for (final c in catalog.collections)
         if (c.thumbnailAssetId != null) c.thumbnailAssetId!,
+      for (final c in catalog.characters) ...[
+        c.baseAssetId,
+        if (c.previewAssetId != null) c.previewAssetId!,
+      ],
     };
     for (final a in catalog.assets) {
       if (!used.contains(a.id)) {

@@ -42,7 +42,7 @@ void main() {
     () async {
       final pack = await ContentPack.fromDirectory(dir.path);
       expect(pack.manifest.packId, 'demo_space');
-      expect(pack.catalog.items.length, 7);
+      expect(pack.catalog.items.length, 15);
       expect(pack.gamification.achievements, isNotEmpty);
       expect(pack.resolver, isA<FileAssetResolver>());
     },

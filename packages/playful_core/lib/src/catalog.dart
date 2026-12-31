@@ -1,3 +1,4 @@
+import 'characters.dart';
 import 'json_reader.dart';
 
 /// Who made an asset and under which terms it may be used.
@@ -303,11 +304,14 @@ class ContentCatalog {
     List<ItemDefinition> items = const [],
     List<CollectionDefinition> collections = const [],
     List<AssetRef> assets = const [],
+    List<CharacterDefinition> characters = const [],
   }) : items = List.unmodifiable(items),
        collections = List.unmodifiable(collections),
        assets = List.unmodifiable(assets),
+       characters = List.unmodifiable(characters),
        _itemsById = {for (final i in items) i.id: i},
        _collectionsById = {for (final c in collections) c.id: c},
+       _charactersById = {for (final c in characters) c.id: c},
        _assetsById = {for (final a in assets) a.id: a};
 
   /// An empty catalog.
@@ -330,6 +334,10 @@ class ContentCatalog {
           CollectionDefinition.fromJson(c, _grants),
       ],
       assets: [for (final a in r.objects('assets')) AssetRef.fromJson(a)],
+      characters: [
+        for (final c in r.objects('characters'))
+          CharacterDefinition.fromJson(c),
+      ],
     );
   }
 
@@ -358,9 +366,16 @@ class ContentCatalog {
   /// Assets.
   final List<AssetRef> assets;
 
+  /// Characters.
+  final List<CharacterDefinition> characters;
+
   final Map<String, ItemDefinition> _itemsById;
   final Map<String, CollectionDefinition> _collectionsById;
+  final Map<String, CharacterDefinition> _charactersById;
   final Map<String, AssetRef> _assetsById;
+
+  /// Character by id, or null.
+  CharacterDefinition? character(String id) => _charactersById[id];
 
   /// Item by id, or null.
   ItemDefinition? item(String id) => _itemsById[id];
@@ -388,6 +403,49 @@ class ContentCatalog {
     dupes('item', items.map((e) => e.id));
     dupes('collection', collections.map((e) => e.id));
     dupes('asset', assets.map((e) => e.id));
+    dupes('character', characters.map((e) => e.id));
+    for (final c in characters) {
+      if (_itemsById[c.unlockItemId] == null) {
+        problems.add(
+          'character "${c.id}" unlock item "${c.unlockItemId}" does not exist',
+        );
+      }
+      for (final a in [
+        c.baseAssetId,
+        if (c.previewAssetId != null) c.previewAssetId!,
+      ]) {
+        if (_assetsById[a] == null) {
+          problems.add('character "${c.id}" references missing asset "$a"');
+        }
+      }
+      if (c.slots.toSet().length != c.slots.length) {
+        problems.add('character "${c.id}" lists a slot twice');
+      }
+    }
+    for (final i in items) {
+      try {
+        final spec = EquipSpec.of(i);
+        if (spec != null) {
+          final o = spec.overlayAssetId;
+          if (o != null && _assetsById[o] == null) {
+            problems.add(
+              'item "${i.id}" equip overlay references missing asset "$o"',
+            );
+          }
+          for (final c in spec.characterIds) {
+            if (_charactersById[c] == null) {
+              problems.add(
+                'item "${i.id}" is exclusive to unknown character "$c"',
+              );
+            }
+          }
+        }
+      } on ConfigException catch (e) {
+        problems.add(
+          'item "${i.id}" has invalid equip data: ${e.path} ${e.message}',
+        );
+      }
+    }
     for (final i in items) {
       for (final a in [
         if (i.thumbnailAssetId != null) i.thumbnailAssetId!,
@@ -428,5 +486,6 @@ class ContentCatalog {
     'items': [for (final i in items) i.toJson()],
     'collections': [for (final c in collections) c.toJson()],
     'assets': [for (final a in assets) a.toJson()],
+    'characters': [for (final c in characters) c.toJson()],
   };
 }
