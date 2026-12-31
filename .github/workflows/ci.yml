@@ -31,9 +31,12 @@ jobs:
       - name: Dart package tests
         shell: bash
         run: |
-          for p in playful_core playful_storage_sqlite playful_kit; do
-            (cd packages/$p && dart test) || exit 1
+          for p in packages/playful_core packages/playful_storage_sqlite packages/playful_kit tools/content_tool; do
+            (cd $p && dart test) || exit 1
           done
+      - name: Validate demo content pack
+        working-directory: tools/content_tool
+        run: dart run bin/playful_content.dart validate ../../content/demo_pack
       - name: Flutter widget tests
         shell: bash
         run: |

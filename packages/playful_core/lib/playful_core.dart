@@ -7,6 +7,7 @@ export 'src/config.dart';
 export 'src/event.dart';
 export 'src/json_reader.dart';
 export 'src/levels.dart';
+export 'src/manifest.dart';
 export 'src/memory_repository.dart';
 export 'src/models.dart';
 export 'src/processor.dart';

@@ -19,3 +19,18 @@ Environment: Windows 11, Flutter 3.47.2 / Dart 3.13.2. Dart package tests must r
 Total automated tests: 76 (75 unit/widget + 1 integration).
 
 Not tested: Android runtime (no device or emulator), accessibility with a screen reader, performance.
+
+## Milestone 3: content tooling (Phase 03)
+
+| Command | Result |
+|---------|--------|
+| `dart test` in `tools/content_tool` | 22 passed |
+| `flutter test` in `packages/playful_flutter` | 12 passed (6 added for external pack loading) |
+| `dart test` in core / sqlite / kit | 48 / 15 / 5 passed |
+| `flutter test` in `examples/learning_app` | 1 passed |
+| `dart run bin/playful_content.dart validate ../../content/demo_pack` | 0 errors, 7 warnings (license pending) |
+| `flutter analyze` | no issues |
+
+Total automated tests: 104 (103 unit/widget + 1 integration, integration not re-run in this milestone).
+
+Local note: after Windows or Android builds, `flutter test` in the app can fail with a shader "Vulkan" stage error from a stale build cache. `flutter clean` in the app fixes it. CI is unaffected.

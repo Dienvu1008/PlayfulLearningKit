@@ -8,4 +8,5 @@ workspace:
   - packages/playful_kit
   - packages/playful_flutter
   - content/demo_pack
+  - tools/content_tool
   - examples/learning_app

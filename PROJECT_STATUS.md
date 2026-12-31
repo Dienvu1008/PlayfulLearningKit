@@ -14,7 +14,8 @@ Labels: Designed, Implemented, Unit tested, Integration tested, Platform verifie
 | Flutter widgets: LevelBar, RewardListener, Gallery, item detail | Widget tested | `playful_flutter/test` (6 tests) |
 | Learning Demo app, first vertical slice | Integration tested on Windows desktop (real SQLite, app restart) | `examples/learning_app/integration_test` |
 | Android | Build verified (debug APK, `libsqlite3.so` for 3 ABIs). Not run on a device or emulator: none available | |
-| Content tooling (validator CLI) | Not started | Phase 03 |
+| Content packs: manifest, loader (bundle and folder), validator CLI, sync, HTML preview | Unit tested (22 tool tests, 6 loader tests). Validator runs in CI | 	ools/content_tool/test, playful_flutter/test/content_pack_test.dart |
+| Thumbnail generation, asset caching beyond Flutter defaults | Not done | thumbnails are the vector assets themselves |
 | Characters, customization | Not started | Phase 04 |
 | Rooms and layouts | Not started | Phase 05 |
 | 3D rendering | Not started | Phase 06 |

@@ -1,0 +1,17 @@
+name: playful_content_tool
+description: Validates, syncs and previews PlayfulLearningKit content packs.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.13.0
+executables:
+  playful_content:
+dependencies:
+  crypto: ^3.0.8
+  path: ^1.9.1
+  playful_core: any
+  xml: ^7.1.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

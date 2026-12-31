@@ -1,68 +1,13 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:playful_kit/playful_kit.dart';
 
-import 'asset_resolver.dart';
+import 'content_pack.dart';
 import 'renderer.dart';
 import 'scope.dart';
-
-/// A loaded content pack: rules, catalog and the resolver for its assets.
-class ContentPack {
-  /// Creates a pack.
-  const ContentPack({
-    required this.gamification,
-    required this.catalog,
-    required this.resolver,
-  });
-
-  /// Loads `catalog.json` and `gamification.json` from the Flutter package
-  /// [package] (which must declare them as assets).
-  static Future<ContentPack> fromBundle(
-    String package, {
-    AssetBundle? bundle,
-  }) async {
-    final b = bundle ?? rootBundle;
-    final cat = await b.loadString('packages/$package/catalog.json');
-    final gam = await b.loadString('packages/$package/gamification.json');
-    return ContentPack(
-      gamification: _gam(gam),
-      catalog: _cat(cat),
-      resolver: BundleAssetResolver(package),
-    );
-  }
-
-  /// Loads a pack from a folder on disk.
-  static Future<ContentPack> fromDirectory(String path) async {
-    final cat = await File(p.join(path, 'catalog.json')).readAsString();
-    final gam = await File(p.join(path, 'gamification.json')).readAsString();
-    return ContentPack(
-      gamification: _gam(gam),
-      catalog: _cat(cat),
-      resolver: FileAssetResolver(path),
-    );
-  }
-
-  static GamificationConfig _gam(String s) => GamificationConfig.fromJson(
-    (jsonDecode(s) as Map).cast<String, Object?>(),
-  );
-
-  static ContentCatalog _cat(String s) =>
-      ContentCatalog.fromJson((jsonDecode(s) as Map).cast<String, Object?>());
-
-  /// Rules.
-  final GamificationConfig gamification;
-
-  /// Items and collections.
-  final ContentCatalog catalog;
-
-  /// Asset resolver.
-  final AssetResolver resolver;
-}
 
 /// Starts the kit for a consumer app and exposes it through [PlayfulScope].
 ///

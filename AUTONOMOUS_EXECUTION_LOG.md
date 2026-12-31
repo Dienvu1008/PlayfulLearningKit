@@ -18,3 +18,10 @@
 - Platform: Windows integration test passed. Android debug APK built.
 - Known issues: Android not run on hardware or emulator.
 - Remaining: content tooling and validator (Phase 03), characters, rooms, 3D, second app, hardening.
+
+## Milestone 3: content and asset tooling (Phase 03)
+
+- Implemented: `PackManifest`, `AssetBudgets` (core); `playful_content_tool` (validate, sync, preview; probes for PNG, JPEG, WebP, SVG safety, GLB/glTF header); `ContentPack` with manifest awareness and `ContentPackException`; docs/CONTENT_PACKS.md; CI step validating the demo pack.
+- Tests: see TEST_REPORT.md.
+- Known issues: GLB inspection checks header and JSON only. Mesh, triangle, texture and animation inspection comes in Phase 06.
+- Remaining: Phases 04 to 08.
