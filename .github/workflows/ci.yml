@@ -83,6 +83,8 @@ jobs:
       - run: flutter pub get
       - run: flutter build apk --debug
         working-directory: examples/learning_app
+      - name: Install CMake for flutter_angle
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;3.31.4" > /dev/null
       - name: Build Math Demo (Android)
         run: flutter build apk --debug
         working-directory: examples/math_app
